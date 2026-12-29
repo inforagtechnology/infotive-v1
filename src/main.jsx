@@ -1,13 +1,15 @@
 import SiteExtras from './SiteExtras.jsx';
-import { Suspense, useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import routes from './routes.js';
 import Footer from './components/Footer.jsx';
-import { Blog, Post } from './Blog.jsx';
-import Admin from './Admin.jsx';
 import { initWebVitals, trackPageView } from './analytics.js';
 import { supabase } from './api.js';
+
+const Blog = lazy(() => import('./Blog.jsx').then((m) => ({ default: m.Blog })));
+const Post = lazy(() => import('./Blog.jsx').then((m) => ({ default: m.Post })));
+const Admin = lazy(() => import('./Admin.jsx'));
 function NotFound() {
   return (
     <main

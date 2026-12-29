@@ -360,7 +360,7 @@ body::-webkit-scrollbar {
 .page6 .challenges li,
 .page6 .solution p,
 .page6 .solution li,
-
+.page6 .industry-btn:not(.active),
 .page6 .contact-btn .btn p {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
@@ -370,6 +370,3 @@ body::-webkit-scrollbar {
 .page6 .solution li::marker {
   color: #fff;
 }
-/* .page6-btn{
-  color: black;
-} */

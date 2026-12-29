@@ -81,13 +81,33 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Form Submit Listener
-    whatsappForm.addEventListener("submit", (e) => {
+    // Form Submit Listener (Web3Forms email + Supabase lead save)
+    whatsappForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const userName = document.getElementById("userName")?.value.trim() || "";
-      const userEmail = document.getElementById("userEmail")?.value.trim() || "";
-      const userMessage = document.getElementById("userMessage")?.value.trim() || "";
+      const userName = whatsappForm.querySelector("#userName")?.value.trim() || "";
+      const userEmail = whatsappForm.querySelector("#userEmail")?.value.trim() || "";
+      const userMessage = whatsappForm.querySelector("#userMessage")?.value.trim() || "";
+      const file = fileInput?.files?.[0] || null;
+
+      const submitBtn = whatsappForm.querySelector('button[type="submit"]');
+      const btnLabel = submitBtn?.querySelector("p");
+      const originalLabel = btnLabel ? btnLabel.textContent : "";
+
+      let statusEl = whatsappForm.querySelector(".form-status-msg");
+      if (!statusEl) {
+        statusEl = document.createElement("p");
+        statusEl.className = "form-status-msg";
+        statusEl.setAttribute("role", "status");
+        statusEl.style.marginTop = "12px";
+        statusEl.style.fontSize = "14px";
+        statusEl.style.fontWeight = "500";
+        whatsappForm.appendChild(statusEl);
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnLabel) btnLabel.textContent = "Sending...";
+      statusEl.textContent = "";
 
       // Save lead to Supabase (non-blocking)
       if (userName && userEmail && window.submitInquiry) {
@@ -100,27 +120,40 @@ document.addEventListener("DOMContentLoaded", () => {
         }).catch(() => {});
       }
 
-      // WhatsApp Number (Country code + Number without '+' sign)
-      const phoneNumber = "916261406423";
+      try {
+        if (!window.sendInquiryEmail) {
+          throw new Error("Email service is unavailable. Please try again later.");
+        }
+        await window.sendInquiryEmail({
+          name: userName,
+          email: userEmail,
+          budget: selectedBudget,
+          message: userMessage,
+          source: window.location.pathname,
+          file,
+        });
 
-      const textMessage =
-        `*New Project Inquiry!*
-
-*Name:* ${userName}
-*Email:* ${userEmail}
-*Budget:* ${selectedBudget}
-*Message:* ${userMessage}`;
-
-      const encodedMessage = encodeURIComponent(textMessage);
-      const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-
-      window.open(whatsappURL, "_blank");
+        statusEl.style.color = "#4ade80";
+        statusEl.textContent = "Thank you! Your inquiry has been sent. We'll get back to you soon.";
+        whatsappForm.reset();
+        budgetOptions.forEach((btn) => btn.classList.remove("active"));
+        selectedBudget = "Not Selected";
+        if (fileNameDisplay) fileNameDisplay.textContent = "Attach file";
+      } catch (err) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = err?.message || "Something went wrong. Please try again.";
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnLabel) btnLabel.textContent = originalLabel;
+      }
     });
   }
 });
 
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 /*
 =========================================
@@ -170,7 +203,9 @@ document.querySelectorAll(".fade-text").forEach((heading) => {
 
 
 if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+  if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
+}
 
   const cards = gsap.utils.toArray(".p3-card");
 
@@ -301,9 +336,16 @@ p6buttons.forEach((btn) => {
 
     p6cards.forEach((card) => {
       card.style.display = "none";
+      card.querySelectorAll("video").forEach((v) => v.pause());
     });
 
-    document.getElementById(targetCard).style.display = "flex";
+    const activeCard = document.getElementById(targetCard);
+    if (activeCard) {
+      activeCard.style.display = "flex";
+      activeCard.querySelectorAll('video[data-autoplay="true"]').forEach((v) => {
+        v.play().catch(() => {});
+      });
+    }
 
     p6buttons.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
@@ -353,9 +395,11 @@ const observer = new IntersectionObserver(
       if (isInPage2 || isInPage4) return;
 
       if (entry.isIntersecting) {
+        media.style.opacity = "";
         media.classList.remove("animate");
-        void media.offsetWidth;
-        media.classList.add("animate");
+        requestAnimationFrame(() => {
+          media.classList.add("animate");
+        });
       } else {
         media.classList.remove("animate");
         media.style.opacity = "0";
@@ -379,6 +423,29 @@ if (!("IntersectionObserver" in window)) {
     if (isInPage2 || isInPage4) return;
     observer.observe(media);
   });
+}
+
+/*
+=======================================================================
+        deferred video autoplay (prevents downloading 25MB+ on load)
+=======================================================================
+*/
+const deferredVideos = document.querySelectorAll('video[data-autoplay="true"]');
+if (deferredVideos.length && "IntersectionObserver" in window) {
+  const videoObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    },
+    { rootMargin: "200px 0px", threshold: 0.01 }
+  );
+  deferredVideos.forEach((video) => videoObserver.observe(video));
 }
 
 /*

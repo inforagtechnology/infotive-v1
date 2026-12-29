@@ -1,10 +1,11 @@
 
 import {lazy} from 'react';
+import Index from './pages/Index.jsx';
 export default [
   ["/cases", lazy(()=>import('./pages/Cases.jsx'))],
   ["/contact-page", lazy(()=>import('./pages/ContactPage.jsx'))],
   ["/cookies-policy", lazy(()=>import('./pages/CookiesPolicy.jsx'))],
-  ["/", lazy(()=>import('./pages/Index.jsx'))],
+  ["/", Index],
   ["/insights", lazy(()=>import('./pages/Insights.jsx'))],
   ["/privacy-policy", lazy(()=>import('./pages/PrivacyPolicy.jsx'))],
   ["/terms-of-use", lazy(()=>import('./pages/TermsOfUse.jsx'))],

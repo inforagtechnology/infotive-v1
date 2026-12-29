@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar.jsx';
 //import GlobalPresenceMap from '../components/GlobalPresenceMap.jsx';
 import { run } from '../useLegacy.js';
 //import AiHero from '../components/AiHero.jsx'
-const assets = { "title": "Infotivesolutions.com", "css": ["/style.css", "/responsive.css", "/footer-page.css", "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap", "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"], "js": [{ "src": "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" }, { "src": "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" }, { "src": "/script.js" }, { "src": "/navbar.js" }] };
+const assets = { "title": "Infotivesolutions.com", "css": [], "js": [{ "src": "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" }, { "src": "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" }, { "src": "/script.js" }, { "src": "/navbar.js" }] };
 export default function Index() {
   useLegacy(assets);
   return (<>
@@ -18,7 +18,7 @@ export default function Index() {
     {" "}
     {" "}
     {" "}
-    <style>{"\n    @import url(\"https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css\");\n  "}</style>
+    {" "}
     {" "}
     {" "}
     {" "}
@@ -74,7 +74,7 @@ export default function Index() {
           {" "}
           <div className={"hero-video"}>
             {" "}
-            <video className={"reveal-media"} src={"/hero-video.mp4"} autoPlay loop muted />
+            <video className={"reveal-media"} src={"/hero-video.mp4"} autoPlay loop muted playsInline preload="metadata" />
             {" "}
           </div>
           {" "}
@@ -194,7 +194,7 @@ export default function Index() {
           {" "}
           <div className={"p2-card-img"}>
             {" "}
-            <img className={"reveal-media"} src={"/images/p2-img/fi.png"} alt={""} />
+            <img className={"reveal-media"} src={"/images/p2-img/fi.png"} alt={""} loading="lazy" decoding="async" />
             {" "}
           </div>
           {" "}
@@ -216,7 +216,7 @@ export default function Index() {
               </p>
               {" "}
               <p>
-                <img src={"/images/p2-img/UK.svg"} alt={""} />
+                <img src={"/images/p2-img/UK.svg"} alt={""} loading="lazy" decoding="async" />
                 uk
               </p>
               {" "}
@@ -230,7 +230,7 @@ export default function Index() {
           {" "}
           <div className={"p2-card-img"}>
             {" "}
-            <img src={"/images/p2-img/nomupay.svg"} alt={""} />
+            <img src={"/images/p2-img/nomupay.svg"} alt={""} loading="lazy" decoding="async" />
             {" "}
           </div>
           {" "}
@@ -255,7 +255,7 @@ export default function Index() {
                 {" "}
                 <p>
                   {" "}
-                  <img src={"/images/p2-img/Ireland.svg"} alt={""} />
+                  <img src={"/images/p2-img/Ireland.svg"} alt={""} loading="lazy" decoding="async" />
                   {"  Ireland "}
                 </p>
                 {" "}
@@ -271,7 +271,7 @@ export default function Index() {
           {" "}
           <div className={"p2-card-img"}>
             {" "}
-            <img className={"reveal-media"} src={"/images/p2-img/logo3.svg"} alt={""} />
+            <img className={"reveal-media"} src={"/images/p2-img/logo3.svg"} alt={""} loading="lazy" decoding="async" />
             {" "}
           </div>
           {" "}
@@ -296,7 +296,7 @@ export default function Index() {
                 {" "}
                 <p>
                   {" "}
-                  <img src={"/images/p2-img/USA.svg"} alt={""} />
+                  <img src={"/images/p2-img/USA.svg"} alt={""} loading="lazy" decoding="async" />
                   {"  USA "}
                 </p>
                 {" "}
@@ -312,7 +312,7 @@ export default function Index() {
           {" "}
           <div className={"p2-card-img"}>
             {" "}
-            <img className={"reveal-media"} src={"/images/p2-img/logo4.svg"} alt={""} />
+            <img className={"reveal-media"} src={"/images/p2-img/logo4.svg"} alt={""} loading="lazy" decoding="async" />
             {" "}
           </div>
           {" "}
@@ -334,7 +334,7 @@ export default function Index() {
               </p>
               {" "}
               <p>
-                <img src={"/images/p2-img/USA.svg"} alt={""} />
+                <img src={"/images/p2-img/USA.svg"} alt={""} loading="lazy" decoding="async" />
                 usa
               </p>
               {" "}
@@ -348,7 +348,7 @@ export default function Index() {
           {" "}
           <div className={"p2-card-img"}>
             {" "}
-            <img className={"reveal-media"} src={"/images/p2-img/DoStuffMedia-1.svg"} alt={""} />
+            <img className={"reveal-media"} src={"/images/p2-img/DoStuffMedia-1.svg"} alt={""} loading="lazy" decoding="async" />
             {" "}
           </div>
           {" "}
@@ -370,7 +370,7 @@ export default function Index() {
               </p>
               {" "}
               <p>
-                <img src={"/images/p2-img/USA.svg"} alt={""} />
+                <img src={"/images/p2-img/USA.svg"} alt={""} loading="lazy" decoding="async" />
                 usa
               </p>
               {" "}
@@ -384,7 +384,7 @@ export default function Index() {
           {" "}
           <div className={"p2-card-img"}>
             {" "}
-            <img className={"reveal-media"} src={"/images/p2-img/logo6.svg"} alt={""} />
+            <img className={"reveal-media"} src={"/images/p2-img/logo6.svg"} alt={""} loading="lazy" decoding="async" />
             {" "}
           </div>
           {" "}
@@ -409,7 +409,7 @@ export default function Index() {
                 {" "}
                 <p>
                   {" "}
-                  <img src={"/images/p2-img/USA.svg"} alt={""} />
+                  <img src={"/images/p2-img/USA.svg"} alt={""} loading="lazy" decoding="async" />
                   {"  usa "}
                 </p>
                 {" "}
@@ -425,7 +425,7 @@ export default function Index() {
           {" "}
           <div className={"p2-card-img"}>
             {" "}
-            <img className={"reveal-media"} src={"/images/p2-img/Wisdom.svg"} alt={""} />
+            <img className={"reveal-media"} src={"/images/p2-img/Wisdom.svg"} alt={""} loading="lazy" decoding="async" />
             {" "}
           </div>
           {" "}
@@ -450,7 +450,7 @@ export default function Index() {
                 {" "}
                 <p>
                   {" "}
-                  <img src={"/images/p2-img/USA.svg"} alt={""} />
+                  <img src={"/images/p2-img/USA.svg"} alt={""} loading="lazy" decoding="async" />
                   {"  USA "}
                 </p>
                 {" "}
@@ -466,7 +466,7 @@ export default function Index() {
           {" "}
           <div className={"p2-card-img"}>
             {" "}
-            <img className={"reveal-media"} src={"/images/p2-img/inforag.png"} alt={""} />
+            <img className={"reveal-media"} src={"/images/p2-img/inforag.png"} alt={""} loading="lazy" decoding="async" />
             {" "}
           </div>
           {" "}
@@ -492,7 +492,7 @@ export default function Index() {
               {" "}
               <p>
                 {" "}
-                <img src={"/images/p2-img/ind.jpg"} alt={""} />
+                <img src={"/images/p2-img/ind.jpg"} alt={""} loading="lazy" decoding="async" />
                 {"  India "}
               </p>
               {" "}
@@ -577,7 +577,7 @@ export default function Index() {
               {" Your product needs to scale, but your user experience is holding you back? "}
             </p>
             {" "}
-            <video className={"mob-video reveal-media"} src={"/images/Adam_2sub.mp4"} autoPlay muted loop controls />
+            <video className={"mob-video reveal-media"} src={"/images/Adam_2sub.mp4"} muted loop controls playsInline preload="none" data-autoplay="true" />
             {" "}
           </div>
           {" "}
@@ -842,7 +842,7 @@ export default function Index() {
                   {" "}
                   <span className={"box-video"}>
                     {" "}
-                    <video className={"reveal-media"} src={"/media/Design-prototype.mp4"} autoPlay muted loop />
+                    <video className={"reveal-media"} src={"/media/Design-prototype.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
                     {" "}
                   </span>
                   {" "}
@@ -868,7 +868,7 @@ export default function Index() {
                       {" "}
                       <span>
                         {" "}
-                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} />
+                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} loading="lazy" decoding="async" />
                         {" "}
                       </span>
                       {" "}
@@ -882,7 +882,7 @@ export default function Index() {
                   {" "}
                   <span className={"box-video"}>
                     {" "}
-                    <video className={"reveal-media"} src={"/media/Product-discovery.mp4"} autoPlay muted loop />
+                    <video className={"reveal-media"} src={"/media/Product-discovery.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
                     {" "}
                   </span>
                   {" "}
@@ -908,7 +908,7 @@ export default function Index() {
                       {" "}
                       <span>
                         {" "}
-                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} />
+                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} loading="lazy" decoding="async" />
                         {" "}
                       </span>
                       {" "}
@@ -922,7 +922,7 @@ export default function Index() {
                   {" "}
                   <span className={"box-video"}>
                     {" "}
-                    <video className={"reveal-media"} src={"/media/Website-development.mp4"} autoPlay muted loop />
+                    <video className={"reveal-media"} src={"/media/Website-development.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
                     {" "}
                   </span>
                   {" "}
@@ -948,7 +948,7 @@ export default function Index() {
                       {" "}
                       <span>
                         {" "}
-                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} />
+                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} loading="lazy" decoding="async" />
                         {" "}
                       </span>
                       {" "}
@@ -962,7 +962,7 @@ export default function Index() {
                   {" "}
                   <span className={"box-video"}>
                     {" "}
-                    <video className={"reveal-media"} src={"/media/Website-development.mp4 "} autoPlay muted loop />
+                    <video className={"reveal-media"} src={"/media/Website-development.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
                     {" "}
                   </span>
                   {" "}
@@ -988,7 +988,7 @@ export default function Index() {
                       {" "}
                       <span>
                         {" "}
-                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} />
+                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} loading="lazy" decoding="async" />
                         {" "}
                       </span>
                       {" "}
@@ -1024,7 +1024,7 @@ export default function Index() {
                   {" "}
                   <span className={"box-video"}>
                     {" "}
-                    <video className={"reveal-media"} src={"/media/Branding.mp4"} autoPlay muted loop />
+                    <video className={"reveal-media"} src={"/media/Branding.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
                     {" "}
                   </span>
                   {" "}
@@ -1050,7 +1050,7 @@ export default function Index() {
                       {" "}
                       <span>
                         {" "}
-                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} />
+                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} loading="lazy" decoding="async" />
                         {" "}
                       </span>
                       {" "}
@@ -1064,7 +1064,7 @@ export default function Index() {
                   {" "}
                   <span className={"box-video"}>
                     {" "}
-                    <video className={"reveal-media"} src={"/media/Technical-workshop.mp4"} autoPlay muted loop />
+                    <video className={"reveal-media"} src={"/media/Technical-workshop.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
                     {" "}
                   </span>
                   {" "}
@@ -1090,7 +1090,7 @@ export default function Index() {
                       {" "}
                       <span>
                         {" "}
-                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} />
+                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} loading="lazy" decoding="async" />
                         {" "}
                       </span>
                       {" "}
@@ -1104,7 +1104,7 @@ export default function Index() {
                   {" "}
                   <span className={"box-video"}>
                     {" "}
-                    <video className={"reveal-media"} src={"/media/Custom-MVP-development.mp4"} autoPlay muted loop />
+                    <video className={"reveal-media"} src={"/media/Custom-MVP-development.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
                     {" "}
                   </span>
                   {" "}
@@ -1130,7 +1130,7 @@ export default function Index() {
                       {" "}
                       <span>
                         {" "}
-                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} />
+                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} loading="lazy" decoding="async" />
                         {" "}
                       </span>
                       {" "}
@@ -1144,7 +1144,7 @@ export default function Index() {
                   {" "}
                   <span className={"box-video"}>
                     {" "}
-                    <video className={"reveal-media"} src={"/media/compressed-video-2.mp4"} autoPlay muted loop />
+                    <video className={"reveal-media"} src={"/media/compressed-video-2.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
                     {" "}
                   </span>
                   {" "}
@@ -1170,7 +1170,7 @@ export default function Index() {
                       {" "}
                       <span>
                         {" "}
-                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} />
+                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} loading="lazy" decoding="async" />
                         {" "}
                       </span>
                       {" "}
@@ -1184,7 +1184,7 @@ export default function Index() {
                   {" "}
                   <span className={"box-video"}>
                     {" "}
-                    <video className={"reveal-media"} src={"/media/Dedicated-team.mp4"} autoPlay muted loop />
+                    <video className={"reveal-media"} src={"/media/Dedicated-team.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
                     {" "}
                   </span>
                   {" "}
@@ -1210,7 +1210,7 @@ export default function Index() {
                       {" "}
                       <span>
                         {" "}
-                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} />
+                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} loading="lazy" decoding="async" />
                         {" "}
                       </span>
                       {" "}
@@ -1246,7 +1246,7 @@ export default function Index() {
                   {" "}
                   <span className={"box-video"}>
                     {" "}
-                    <video className={"reveal-media"} src={"/media/UX-audit.mp4"} autoPlay muted loop />
+                    <video className={"reveal-media"} src={"/media/UX-audit.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
                     {" "}
                   </span>
                   {" "}
@@ -1272,7 +1272,7 @@ export default function Index() {
                       {" "}
                       <span>
                         {" "}
-                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} />
+                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} loading="lazy" decoding="async" />
                         {" "}
                       </span>
                       {" "}
@@ -1286,7 +1286,7 @@ export default function Index() {
                   {" "}
                   <span className={"box-video"}>
                     {" "}
-                    <video className={"reveal-media"} src={"/media/cab5f51f-a135-4777-8895-398644445757.mp4"} autoPlay muted loop />
+                    <video className={"reveal-media"} src={"/media/cab5f51f-a135-4777-8895-398644445757.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
                     {" "}
                   </span>
                   {" "}
@@ -1312,7 +1312,7 @@ export default function Index() {
                       {" "}
                       <span>
                         {" "}
-                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} />
+                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} loading="lazy" decoding="async" />
                         {" "}
                       </span>
                       {" "}
@@ -1326,7 +1326,7 @@ export default function Index() {
                   {" "}
                   <span className={"box-video"}>
                     {" "}
-                    <video className={"reveal-media"} src={"/media/Team-extension.mp4"} autoPlay muted loop />
+                    <video className={"reveal-media"} src={"/media/Team-extension.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
                     {" "}
                   </span>
                   {" "}
@@ -1352,7 +1352,7 @@ export default function Index() {
                       {" "}
                       <span>
                         {" "}
-                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} />
+                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} loading="lazy" decoding="async" />
                         {" "}
                       </span>
                       {" "}
@@ -1366,7 +1366,7 @@ export default function Index() {
                   {" "}
                   <span className={"box-video"}>
                     {" "}
-                    <video className={"reveal-media"} src={"/media/Website-redesign.mp4"} autoPlay muted loop />
+                    <video className={"reveal-media"} src={"/media/Website-redesign.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
                     {" "}
                   </span>
                   {" "}
@@ -1392,7 +1392,7 @@ export default function Index() {
                       {" "}
                       <span>
                         {" "}
-                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} />
+                        <img className={"reveal-media"} src={"/images/arrow-right-dark.svg"} alt={""} loading="lazy" decoding="async" />
                         {" "}
                       </span>
                       {" "}
@@ -1447,7 +1447,7 @@ export default function Index() {
           {" "}
           <div className={"p5-left-card"}>
             {" "}
-            <img className={"reveal-media"} src={"/images/p5c1.webp"} alt={""} />
+            <img className={"reveal-media"} src={"/images/p5c1.webp"} alt={""} loading="lazy" decoding="async" />
             {" "}
           </div>
           {" "}
@@ -1472,7 +1472,7 @@ export default function Index() {
               </span>
               {" "}
               <span>
-                <img src={"/images/p2-img/USA.svg"} alt={""} />
+                <img src={"/images/p2-img/USA.svg"} alt={""} loading="lazy" decoding="async" />
                 Texas, USA
               </span>
               {" "}
@@ -1547,7 +1547,7 @@ export default function Index() {
           {" "}
           <div className={"p5-left-card"}>
             {" "}
-            <img className={"reveal-media"} src={"/images/p5c2.webp"} alt={""} />
+            <img className={"reveal-media"} src={"/images/p5c2.webp"} alt={""} loading="lazy" decoding="async" />
             {" "}
           </div>
           {" "}
@@ -1572,7 +1572,7 @@ export default function Index() {
               </span>
               {" "}
               <span>
-                <img src={"/images/p2-img/USA.svg"} alt={""} />
+                <img src={"/images/p2-img/USA.svg"} alt={""} loading="lazy" decoding="async" />
                 USA
               </span>
               {" "}
@@ -1647,7 +1647,7 @@ export default function Index() {
           {" "}
           <div className={"p5-left-card"}>
             {" "}
-            <img className={"reveal-media"} src={"/images/p5c3.webp"} alt={""} />
+            <img className={"reveal-media"} src={"/images/p5c3.webp"} alt={""} loading="lazy" decoding="async" />
             {" "}
           </div>
           {" "}
@@ -1672,7 +1672,7 @@ export default function Index() {
               </span>
               {" "}
               <span>
-                <img src={"/images/p2-img/Ireland.svg"} alt={""} />
+                <img src={"/images/p2-img/Ireland.svg"} alt={""} loading="lazy" decoding="async" />
                 Ireland
               </span>
               {" "}
@@ -1766,7 +1766,7 @@ export default function Index() {
             {" Isora – optimizing governance, risk & compliance for top institutions "}
           </h1>
           {" "}
-          <img className={"reveal-media mob-p5-img"} src={"/images/p5c1.webp"} alt={""} />
+          <img className={"reveal-media mob-p5-img"} src={"/images/p5c1.webp"} alt={""} loading="lazy" decoding="async" />
           {" "}
           <div className={"p5-btn"}>
             {" "}
@@ -1775,7 +1775,7 @@ export default function Index() {
             </span>
             {" "}
             <span>
-              <img src={"/images/p2-img/USA.svg"} alt={""} />
+              <img src={"/images/p2-img/USA.svg"} alt={""} loading="lazy" decoding="async" />
               Texas, USA
             </span>
             {" "}
@@ -1848,7 +1848,7 @@ export default function Index() {
         {" "}
         <div className={"mob-p5-card"}>
           {" "}
-          <img className={"reveal-media mob-p5-img"} src={"/images/p5c2.webp"} alt={""} />
+          <img className={"reveal-media mob-p5-img"} src={"/images/p5c2.webp"} alt={""} loading="lazy" decoding="async" />
           {" "}
           <div className={"p5-right-heading"}>
             {" "}
@@ -1869,7 +1869,7 @@ export default function Index() {
             </span>
             {" "}
             <span>
-              <img src={"/images/p2-img/USA.svg"} alt={""} />
+              <img src={"/images/p2-img/USA.svg"} alt={""} loading="lazy" decoding="async" />
               USA
             </span>
             {" "}
@@ -1940,7 +1940,7 @@ export default function Index() {
         {" "}
         <div className={"mob-p5-card"}>
           {" "}
-          <img className={"reveal-media mob-p5-img"} src={"/images/p5c3.webp"} alt={""} />
+          <img className={"reveal-media mob-p5-img"} src={"/images/p5c3.webp"} alt={""} loading="lazy" decoding="async" />
           {" "}
           <div className={"p5-right-heading"}>
             {" "}
@@ -1961,7 +1961,7 @@ export default function Index() {
             </span>
             {" "}
             <span>
-              <img src={"/images/p2-img/Ireland.svg"} alt={""} />
+              <img src={"/images/p2-img/Ireland.svg"} alt={""} loading="lazy" decoding="async" />
               Ireland
             </span>
             {" "}
@@ -2039,13 +2039,13 @@ export default function Index() {
         {" "}
         <Link to="/cases">
           {" "}
-          <img src={"/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
+          <img src={"/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} loading="lazy" decoding="async" />
           {" "}
           <p>
             Explore All Cases
           </p>
           {" "}
-          <img src={"/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
+          <img src={"/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} loading="lazy" decoding="async" />
           {" "}
         </Link>
         {" "}
@@ -2057,13 +2057,13 @@ export default function Index() {
       {" "}
       <Link to="/cases">
         {" "}
-        <img src={"/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
+        <img src={"/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} loading="lazy" decoding="async" />
         {" "}
         <p>
           Explore All Cases
         </p>
         {" "}
-        <img src={"/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
+        <img src={"/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} loading="lazy" decoding="async" />
         {" "}
       </Link>
       {" "}
@@ -2110,7 +2110,7 @@ export default function Index() {
           {" "}
           <div className={"p6-card-vid"}>
             {" "}
-            <video className={"reveal-media"} src={"/media/saas.mp4"} autoPlay muted loop />
+            <video className={"reveal-media"} src={"/media/saas.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
             {" "}
           </div>
           {" "}
@@ -2122,7 +2122,7 @@ export default function Index() {
                 {" Scalable platforms for growth-focused teams "}
               </h1>
               {" "}
-              <video className={"reveal-media p6-mob-vid"} src={"/media/saas.mp4"} autoPlay muted loop />
+              <video className={"reveal-media p6-mob-vid"} src={"/media/saas.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
               {" "}
             </div>
             {" "}
@@ -2203,7 +2203,7 @@ export default function Index() {
           {" "}
           <div className={"p6-card-vid"}>
             {" "}
-            <video className={"reveal-media"} src={"/media/Custom-MVP-development.mp4"} autoPlay muted loop />
+            <video className={"reveal-media"} src={"/media/Custom-MVP-development.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
             {" "}
           </div>
           {" "}
@@ -2215,7 +2215,7 @@ export default function Index() {
                 {" HIPAA-compliant design and development for health tech products "}
               </h1>
               {" "}
-              <video className={"reveal-media p6-mob-vid"} src={"/media/Custom-MVP-development.mp4"} autoPlay muted loop />
+              <video className={"reveal-media p6-mob-vid"} src={"/media/Custom-MVP-development.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
               {" "}
             </div>
             {" "}
@@ -2296,7 +2296,7 @@ export default function Index() {
           {" "}
           <div className={"p6-card-vid"}>
             {" "}
-            <video className={"reveal-media"} src={"/media/Dedicated-team.mp4"} autoPlay muted loop />
+            <video className={"reveal-media"} src={"/media/Dedicated-team.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
             {" "}
           </div>
           {" "}
@@ -2308,7 +2308,7 @@ export default function Index() {
                 {" Digital learning platforms that engage and scale "}
               </h1>
               {" "}
-              <video className={"reveal-media p6-mob-vid"} src={"/media/Dedicated-team.mp4"} autoPlay muted loop />
+              <video className={"reveal-media p6-mob-vid"} src={"/media/Dedicated-team.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
               {" "}
             </div>
             {" "}
@@ -2389,7 +2389,7 @@ export default function Index() {
           {" "}
           <div className={"p6-card-vid"}>
             {" "}
-            <video className={"reveal-media"} src={"/media/Product-discovery.mp4"} autoPlay muted loop />
+            <video className={"reveal-media"} src={"/media/Product-discovery.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
             {" "}
           </div>
           {" "}
@@ -2401,7 +2401,7 @@ export default function Index() {
                 {" Secure, compliant digital products for modern finance "}
               </h1>
               {" "}
-              <video className={"reveal-media p6-mob-vid"} src={"/media/Product-discovery.mp4"} autoPlay muted loop />
+              <video className={"reveal-media p6-mob-vid"} src={"/media/Product-discovery.mp4"} muted loop playsInline preload="none" data-autoplay="true" />
               {" "}
             </div>
             {" "}
@@ -2504,7 +2504,7 @@ export default function Index() {
         {" "}
         <div className={"team-img team1"}>
           {" "}
-          <img className={"reveal-media"} src={"/infotive/our-team/Avinash-sir-ritendra-sir.png"} alt={"Team Member"} />
+          <img className={"reveal-media"} src={"/infotive/our-team/Avinash-sir-ritendra-sir.png"} alt={"Team Member"} loading="lazy" decoding="async" />
           {" "}
         </div>
         {" "}
@@ -2512,25 +2512,25 @@ export default function Index() {
         {" "}
         <div className={"team-img team3"}>
           {" "}
-          <img className={"reveal-media"} src={"/infotive/our-team/All-team-meaber.jpeg"} alt={"Team Member"} />
+          <img className={"reveal-media"} src={"/infotive/our-team/All-team-meaber.jpeg"} alt={"Team Member"} loading="lazy" decoding="async" />
           {" "}
         </div>
         {" "}
         <div className={"team-img team4"}>
           {" "}
-          <img className={"reveal-media"} src={"/infotive/our-team/mens-team.jpeg"} alt={"Team Member"} />
+          <img className={"reveal-media"} src={"/infotive/our-team/mens-team.jpeg"} alt={"Team Member"} loading="lazy" decoding="async" />
           {" "}
         </div>
         {" "}
         <div className={"team-img team5"}>
           {" "}
-          <img className={"reveal-media"} src={"/company-repo/team-pics/team-new.jpeg"} alt={"Team Member"} />
+          <img className={"reveal-media"} src={"/company-repo/team-pics/team-new.jpeg"} alt={"Team Member"} loading="lazy" decoding="async" />
           {" "}
         </div>
         {" "}
         <div className={"team-img team6"}>
           {" "}
-          <img className={"reveal-media"} src={"/infotive/our-team/All-team-meaber.jpeg"} alt={"Team Member"} />
+          <img className={"reveal-media"} src={"/infotive/our-team/All-team-meaber.jpeg"} alt={"Team Member"} loading="lazy" decoding="async" />
           {" "}
         </div>
         {" "}
@@ -2552,13 +2552,13 @@ export default function Index() {
             {" "}
             <Link to="/cases">
               {" "}
-              <img src={"/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
+              <img src={"/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} loading="lazy" decoding="async" />
               {" "}
               <p>
                 Learn More
               </p>
               {" "}
-              <img src={"/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
+              <img src={"/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} loading="lazy" decoding="async" />
               {" "}
             </Link>
             {" "}
@@ -2570,13 +2570,13 @@ export default function Index() {
         {" "}
         <div className={"team-img team10"}>
           {" "}
-          <img className={"reveal-media"} src={"/infotive/our-team/G3.png"} alt={"Team Member"} />
+          <img className={"reveal-media"} src={"/infotive/our-team/G3.png"} alt={"Team Member"} loading="lazy" decoding="async" />
           {" "}
         </div>
         {" "}
         <div className={"team-img team11"}>
           {" "}
-          <img className={"reveal-media"} src={"/infotive/our-team/Hr-team.jpeg"} alt={"Team Member"} />
+          <img className={"reveal-media"} src={"/infotive/our-team/Hr-team.jpeg"} alt={"Team Member"} loading="lazy" decoding="async" />
           {" "}
         </div>
         {" "}
@@ -2692,23 +2692,23 @@ export default function Index() {
             {" "}
             <Link to="/insights" target={"_blank"}>
               {" "}
-              <img src={"/images/page9/clutch-icon.svg"} alt={""} className={"default-img"} />
+              <img src={"/images/page9/clutch-icon.svg"} alt={""} className={"default-img"} loading="lazy" decoding="async" />
               {" "}
-              <img src={"/images/page9/Icon.svg"} alt={""} className={"hover-img"} />
+              <img src={"/images/page9/Icon.svg"} alt={""} className={"hover-img"} loading="lazy" decoding="async" />
               {" "}
               <div className={"star-img"}>
                 {" "}
                 <span>
                   {" "}
-                  <img src={"/images/page9/star.svg"} alt={""} />
+                  <img src={"/images/page9/star.svg"} alt={""} loading="lazy" decoding="async" />
                   {" "}
-                  <img src={"/images/page9/star.svg"} alt={""} />
+                  <img src={"/images/page9/star.svg"} alt={""} loading="lazy" decoding="async" />
                   {" "}
-                  <img src={"/images/page9/star.svg"} alt={""} />
+                  <img src={"/images/page9/star.svg"} alt={""} loading="lazy" decoding="async" />
                   {" "}
-                  <img src={"/images/page9/star.svg"} alt={""} />
+                  <img src={"/images/page9/star.svg"} alt={""} loading="lazy" decoding="async" />
                   {" "}
-                  <img src={"/images/page9/star.svg"} alt={""} />
+                  <img src={"/images/page9/star.svg"} alt={""} loading="lazy" decoding="async" />
                   {" "}
                 </span>
                 {" "}
@@ -2726,23 +2726,23 @@ export default function Index() {
             {" "}
             <Link to="/insights" target={"_blank"}>
               {" "}
-              <img src={"/images/page9/design-icon.svg"} alt={""} className={"default-img"} />
+              <img src={"/images/page9/design-icon.svg"} alt={""} className={"default-img"} loading="lazy" decoding="async" />
               {" "}
-              <img src={"/images/page9/icon2.svg"} alt={""} className={"hover-img"} />
+              <img src={"/images/page9/icon2.svg"} alt={""} className={"hover-img"} loading="lazy" decoding="async" />
               {" "}
               <div className={"star-img"}>
                 {" "}
                 <span>
                   {" "}
-                  <img src={"/images/page9/star.svg"} alt={""} />
+                  <img src={"/images/page9/star.svg"} alt={""} loading="lazy" decoding="async" />
                   {" "}
-                  <img src={"/images/page9/star.svg"} alt={""} />
+                  <img src={"/images/page9/star.svg"} alt={""} loading="lazy" decoding="async" />
                   {" "}
-                  <img src={"/images/page9/star.svg"} alt={""} />
+                  <img src={"/images/page9/star.svg"} alt={""} loading="lazy" decoding="async" />
                   {" "}
-                  <img src={"/images/page9/star.svg"} alt={""} />
+                  <img src={"/images/page9/star.svg"} alt={""} loading="lazy" decoding="async" />
                   {" "}
-                  <img src={"/images/page9/star.svg"} alt={""} />
+                  <img src={"/images/page9/star.svg"} alt={""} loading="lazy" decoding="async" />
                   {" "}
                 </span>
                 {" "}
@@ -2771,7 +2771,7 @@ export default function Index() {
             {" "}
             <div className={"card-header"}>
               {" "}
-              <img src={"https://randomuser.me/api/portraits/men/45.jpg"} />
+              <img src={"https://randomuser.me/api/portraits/men/45.jpg"} loading="lazy" decoding="async" />
               {" "}
               <div>
                 {" "}
@@ -2804,7 +2804,7 @@ export default function Index() {
             {" "}
             <div className={"card-header"}>
               {" "}
-              <img src={"/company-repo/team-pics/alina-profile.webp"} />
+              <img src={"/company-repo/team-pics/alina-profile.webp"} loading="lazy" decoding="async" />
               {" "}
               <div>
                 {" "}
@@ -2837,7 +2837,7 @@ export default function Index() {
             {" "}
             <div className={"card-header"}>
               {" "}
-              <img src={"https://randomuser.me/api/portraits/men/52.jpg"} />
+              <img src={"https://randomuser.me/api/portraits/men/52.jpg"} loading="lazy" decoding="async" />
               {" "}
               <div>
                 {" "}
@@ -2889,7 +2889,7 @@ export default function Index() {
             {" "}
             <div>
               {" "}
-              <img className={"p10-logo"} src={"/images/awards/clutch.svg"} alt={""} />
+              <img className={"p10-logo"} src={"/images/awards/clutch.svg"} alt={""} loading="lazy" decoding="async" />
               {" "}
               {" "}
             </div>
@@ -2898,13 +2898,13 @@ export default function Index() {
               {" "}
               <Link to="/cases">
                 {" "}
-                <img src={"/images/awards/link.svg"} alt={""} className={"left-arrow"} />
+                <img src={"/images/awards/link.svg"} alt={""} className={"left-arrow"} loading="lazy" decoding="async" />
                 {" "}
                 <p>
                   View on Clutch
                 </p>
                 {" "}
-                <img src={"/images/awards/link.svg"} alt={""} className={"right-arrow"} />
+                <img src={"/images/awards/link.svg"} alt={""} className={"right-arrow"} loading="lazy" decoding="async" />
                 {" "}
               </Link>
               {" "}
@@ -2916,7 +2916,7 @@ export default function Index() {
             {" "}
             <div>
               {" "}
-              <img className={"p10-logo"} src={"/images/awards/Dribbble-select.svg"} alt={""} />
+              <img className={"p10-logo"} src={"/images/awards/Dribbble-select.svg"} alt={""} loading="lazy" decoding="async" />
               {" "}
               {" "}
             </div>
@@ -2925,13 +2925,13 @@ export default function Index() {
               {" "}
               <Link to="/cases">
                 {" "}
-                <img src={"/images/awards/link.svg"} alt={""} className={"left-arrow"} />
+                <img src={"/images/awards/link.svg"} alt={""} className={"left-arrow"} loading="lazy" decoding="async" />
                 {" "}
                 <p>
                   View on Dribbble
                 </p>
                 {" "}
-                <img src={"/images/awards/link.svg"} alt={""} className={"right-arrow"} />
+                <img src={"/images/awards/link.svg"} alt={""} className={"right-arrow"} loading="lazy" decoding="async" />
                 {" "}
               </Link>
               {" "}
@@ -2943,7 +2943,7 @@ export default function Index() {
             {" "}
             <div>
               {" "}
-              <img className={"p10-logo"} src={"/images/awards/webflow.svg"} alt={""} />
+              <img className={"p10-logo"} src={"/images/awards/webflow.svg"} alt={""} loading="lazy" decoding="async" />
               {" "}
               {" "}
             </div>
@@ -2952,13 +2952,13 @@ export default function Index() {
               {" "}
               <Link to="/cases">
                 {" "}
-                <img src={"/images/awards/link.svg"} alt={""} className={"left-arrow"} />
+                <img src={"/images/awards/link.svg"} alt={""} className={"left-arrow"} loading="lazy" decoding="async" />
                 {" "}
                 <p>
                   View on Webflow
                 </p>
                 {" "}
-                <img src={"/images/awards/link.svg"} alt={""} className={"right-arrow"} />
+                <img src={"/images/awards/link.svg"} alt={""} className={"right-arrow"} loading="lazy" decoding="async" />
                 {" "}
               </Link>
               {" "}
@@ -2971,7 +2971,7 @@ export default function Index() {
             {" "}
             <div>
               {" "}
-              <img className={"p10-logo"} src={"/images/awards/design.svg"} alt={""} />
+              <img className={"p10-logo"} src={"/images/awards/design.svg"} alt={""} loading="lazy" decoding="async" />
               {" "}
               <p className={"desc"}>
                 {" "}
@@ -2983,13 +2983,13 @@ export default function Index() {
               {" "}
               <Link to="/cases">
                 {" "}
-                <img src={"/images/awards/link.svg"} alt={""} className={"left-arrow"} />
+                <img src={"/images/awards/link.svg"} alt={""} className={"left-arrow"} loading="lazy" decoding="async" />
                 {" "}
                 <p>
                   View on UXDA
                 </p>
                 {" "}
-                <img src={"/images/awards/link.svg"} alt={""} className={"right-arrow"} />
+                <img src={"/images/awards/link.svg"} alt={""} className={"right-arrow"} loading="lazy" decoding="async" />
                 {" "}
               </Link>
               {" "}
@@ -3001,7 +3001,7 @@ export default function Index() {
             {" "}
             <div>
               {" "}
-              <img className={"p10-logo"} src={"/images/awards/Awwwards.svg"} alt={""} />
+              <img className={"p10-logo"} src={"/images/awards/Awwwards.svg"} alt={""} loading="lazy" decoding="async" />
               {" "}
             </div>
             {" "}
@@ -3009,13 +3009,13 @@ export default function Index() {
               {" "}
               <Link to="/cases">
                 {" "}
-                <img src={"/images/awards/link.svg"} alt={""} className={"left-arrow"} />
+                <img src={"/images/awards/link.svg"} alt={""} className={"left-arrow"} loading="lazy" decoding="async" />
                 {" "}
                 <p>
                   View on Awwwards
                 </p>
                 {" "}
-                <img src={"/images/awards/link.svg"} alt={""} className={"right-arrow"} />
+                <img src={"/images/awards/link.svg"} alt={""} className={"right-arrow"} loading="lazy" decoding="async" />
                 {" "}
               </Link>
               {" "}
@@ -3039,13 +3039,13 @@ export default function Index() {
               {" "}
               <Link to="/cases">
                 {" "}
-                <img src={"/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
+                <img src={"/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} loading="lazy" decoding="async" />
                 {" "}
                 <p>
                   Explore all awards
                 </p>
                 {" "}
-                <img src={"/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
+                <img src={"/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} loading="lazy" decoding="async" />
                 {" "}
               </Link>
               {" "}
@@ -3127,7 +3127,7 @@ export default function Index() {
               {" "}
               <label htmlFor={"fileInput"} className={"attach-btn"}>
                 {" "}
-                <img src={"/images/clip.svg"} alt={""} />
+                <img src={"/images/clip.svg"} alt={""} loading="lazy" decoding="async" />
                 {"  "}
                 <span id={"fileNameDisplay"}>
                   Attach file
@@ -3217,7 +3217,7 @@ export default function Index() {
             {" "}
             <div className={"contact-card-img"}>
               {" "}
-              <img src={"/infotive/our-team/hrr.jpeg"} alt={""} />
+              <img src={"/infotive/our-team/hrr.jpeg"} alt={""} loading="lazy" decoding="async" />
               {" "}
               <div className={"contact-card-img-heading"}>
                 {" "}
@@ -3229,7 +3229,7 @@ export default function Index() {
                   {" "}
                   <a href={"https://www.linkedin.com/in/nisha-patel-hr/?isSelfProfile=false"} target={"_blank"} rel={"noopener noreferrer"} className={"contact-linkedin-link"}>
                     {" "}
-                    <img src={"/images/linkedin-alt.svg"} alt={"Linkedin"} className={"contact-linkedin-img"} />
+                    <img src={"/images/linkedin-alt.svg"} alt={"Linkedin"} className={"contact-linkedin-img"} loading="lazy" decoding="async" />
                     {" "}
                   </a>
                   {" "}
@@ -3241,7 +3241,7 @@ export default function Index() {
                 {" "}
                 <div className={"border-btn"}>
                   {" "}
-                  <img src={"/images/copy.svg"} alt={""} />
+                  <img src={"/images/copy.svg"} alt={""} loading="lazy" decoding="async" />
                   {"   "}
                   <a href={"mailto:infotivesolutions@gmail.com"} className={"email-link"}>
                     {" infotivesolutions@gmail.com "}
@@ -3265,7 +3265,7 @@ export default function Index() {
             {" "}
             <div className={"contact-card-img"}>
               {" "}
-              <img src={"/infotive/our-team/Avinash sir - Copy.jpeg"} alt={"Avinash Gour"} />
+              <img src={"/infotive/our-team/Avinash sir - Copy.jpeg"} alt={"Avinash Gour"} loading="lazy" decoding="async" />
               {" "}
               <div className={"contact-card-img-heading"}>
                 {" "}
@@ -3278,7 +3278,7 @@ export default function Index() {
                   {" "}
                   <a href={"https://www.linkedin.com/in/avinash-gour?utm_source=share_via&utm_content=profile&utm_medium=member_android"} target={"_blank"} rel={"noopener noreferrer"} className={"contact-linkedin-link"}>
                     {" "}
-                    <img src={"/images/linkedin-alt.svg"} alt={"Linkedin"} className={"contact-linkedin-img"} />
+                    <img src={"/images/linkedin-alt.svg"} alt={"Linkedin"} className={"contact-linkedin-img"} loading="lazy" decoding="async" />
                     {" "}
                   </a>
                   {" "}
@@ -3290,7 +3290,7 @@ export default function Index() {
                 {" "}
                 <div className={"border-btn"}>
                   {" "}
-                  <img src={"/images/copy.svg"} alt={""} />
+                  <img src={"/images/copy.svg"} alt={""} loading="lazy" decoding="async" />
                   {"   "}
                   <a href={"mailto:infotivesolutions@gmail.com"} className={"email-link"}>
                     {" infotivesolutions@gmail.com "}

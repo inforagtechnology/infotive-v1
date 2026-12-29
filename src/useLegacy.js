@@ -18,6 +18,8 @@ const fetchLocalScript = (src) =>
   (scriptCache[src] ??= fetch(src).then((r) => (r.ok ? r.text() : '')));
 
 function hasStylesheet(href) {
+  if (href.includes('fonts.googleapis.com/css2?family=Bricolage+Grotesque')) return true;
+  if (href.includes('bootstrap-icons@1.11.3')) return true;
   const abs = new URL(href, window.location.origin).href;
   return Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(
     (l) => l.href === abs || l.getAttribute('href') === href

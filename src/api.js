@@ -135,7 +135,43 @@ export async function submitInquiry(payload) {
   return { ok: true };
 }
 
-if (typeof window !== 'undefined') window.submitInquiry = submitInquiry;
+const web3formsKey = import.meta.env.VITE_WEB3FORMS_KEY;
+
+export async function sendInquiryEmail(payload) {
+  if (!web3formsKey) {
+    throw new Error('VITE_WEB3FORMS_KEY is not configured in .env.');
+  }
+  const formData = new FormData();
+  formData.append('access_key', web3formsKey);
+  formData.append('subject', `New Project Inquiry from ${payload.name || 'Website Visitor'}`);
+  formData.append('from_name', 'Infotive Solutions Website');
+  formData.append('name', String(payload.name || '').trim());
+  formData.append('email', String(payload.email || '').trim());
+  formData.append('replyto', String(payload.email || '').trim());
+  formData.append('budget', String(payload.budget || 'Not Selected').trim());
+  formData.append('message', String(payload.message || '').trim());
+  formData.append('page', String(payload.source || '/').slice(0, 200));
+  if (payload.file instanceof File) {
+    formData.append('attachment_name', payload.file.name);
+    formData.append('attachment', payload.file);
+  }
+
+  const res = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { Accept: 'application/json' },
+    body: formData,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.success) {
+    throw new Error(data.message || 'Failed to send inquiry email.');
+  }
+  return data;
+}
+
+if (typeof window !== 'undefined') {
+  window.submitInquiry = submitInquiry;
+  window.sendInquiryEmail = sendInquiryEmail;
+}
 
 export async function api(url, options = {}) {
   if (!supabase) throw configurationError();

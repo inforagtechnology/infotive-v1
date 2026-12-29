@@ -8,16 +8,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="preload" as="image" href="/infotive/infotive logo-white.png" />
-    <link rel="preload" as="style" href="/style.css" />
-    <link rel="preload" as="style" href="/responsive.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
       rel="stylesheet"
     />
-    <!-- Load header & modern AI theme CSS immediately to eliminate FOUC -->
+    <!-- Load core CSS immediately in cascade order to eliminate FOUC and JS waterfall -->
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/responsive.css" />
     <link rel="stylesheet" href="/navbar.css" />
+    <link rel="stylesheet" href="/footer-page.css" />
     <link rel="stylesheet" href="/ai-modern.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      />
+    </noscript>
     <style>
       html, body {
         margin: 0;
