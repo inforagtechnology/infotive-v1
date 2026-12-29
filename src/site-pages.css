@@ -1,0 +1,19 @@
+/* Blog: dark headline band, then a light editorial list */
+.iv-page .iv-container{max-width:none;padding:0}
+.iv-page .iv-hero{text-align:left;padding:88px max(24px,calc((100% - 1180px)/2)) 72px;margin:0;border-bottom:4px solid #ff7a00}
+.iv-page .iv-hero h1{font-size:clamp(40px,7vw,88px);line-height:1;font-weight:500;letter-spacing:-.02em;margin:0 0 24px;max-width:14ch}
+.iv-page .iv-hero p{margin-left:0;max-width:60ch}
+.iv-light{background:#f5f6f6;color:#080d10;padding:40px max(24px,calc((100% - 1180px)/2)) 80px}
+.iv-light .iv-pill{color:#080d10;border-color:#d9dcdd;background:#fff}
+.iv-light .iv-pill.is-active{background:#080d10;color:#fff}
+.iv-light .iv-search{background:#fff;color:#080d10}.iv-light .iv-search input{color:#080d10}
+.iv-light .iv-featured,.iv-light .iv-card{background:none;border:0;border-bottom:1px solid #d9dcdd;border-radius:0;box-shadow:none;color:#080d10}
+.iv-light .iv-featured{padding-bottom:40px}
+.iv-light .iv-featured-media,.iv-light .iv-card-media{border-radius:18px;overflow:hidden}
+.iv-light .iv-grid{grid-template-columns:1fr;gap:0}
+.iv-light .iv-card{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:center;padding:28px 0}
+.iv-light .iv-card-media{height:180px}
+.iv-light :is(h2,h3){color:#080d10}.iv-light .iv-card h3{font-size:28px;font-weight:500}
+.iv-light :is(p,.iv-meta-row,.iv-card-foot,.iv-empty){color:#4b555c}
+@media(max-width:700px){.iv-light .iv-card{grid-template-columns:1fr}}
+
