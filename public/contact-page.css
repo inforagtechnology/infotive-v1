@@ -353,3 +353,23 @@ body::-webkit-scrollbar {
     padding: 26px 18px;
   }
 }
+.page6 .multi-use-p,
+.page6 .multi-use-heading,
+.page6 .multi-use-heading *,
+.page6 .challenges p,
+.page6 .challenges li,
+.page6 .solution p,
+.page6 .solution li,
+
+.page6 .contact-btn .btn p {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+.page6 .challenges li::marker,
+.page6 .solution li::marker {
+  color: #fff;
+}
+/* .page6-btn{
+  color: black;
+} */

@@ -27,7 +27,7 @@ a {
   z-index: 2;
   background-color: #080d10;
   border-radius: 0 0 5vw 5vw;
-  /* clip-path: polygon(
+  clip-path: polygon(
     0 0,
     100% 0,
     100% 100%,
@@ -72,7 +72,7 @@ a {
     calc(50% - 86px) calc(100% - 1.48px),
     calc(50% - 93px) calc(100% - 0.74px),
     0 100%
-  ); */
+  );
   padding: 20px 35px;
 }
 
@@ -554,7 +554,7 @@ a {
   background: #080d10;
   color: #fff;
   padding: 15vw 35px 10vw;
-  /* clip-path: polygon(
+  clip-path: polygon(
     0 0,
     calc(50% - 93px) 0.74px,
     calc(50% - 86px) 1.48px,
@@ -639,7 +639,7 @@ a {
     calc(50% - 86px) calc(100% - 1.48px),
     calc(50% - 93px) calc(100% - 0.74px),
     0 100%
-  ); */
+  );
   border-radius: 80px;
   z-index: 2;
 }
@@ -1819,4 +1819,13 @@ textarea:-webkit-autofill:active {
     radial-gradient(circle at 10% 10%, rgba(20,184,166,0.15), transparent 45%);
   background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
   color: #fff;
+}
+.page6 h1{
+  color: white;
+} 
+.page6 p{
+  color: white;
+}
+.page6 ul li {
+  color: white;
 }
