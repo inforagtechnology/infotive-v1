@@ -37,8 +37,8 @@ Career
 Pricing
 </Link>
 {" "}
-<Link to="/insights">
-Blog
+<Link to="/blogs">
+Blogs
 </Link>
 {" "}
 </div>

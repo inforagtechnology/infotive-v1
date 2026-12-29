@@ -86,7 +86,7 @@ function App() {
             }
           />
         ))}
-        <Route path="/blog" element={<Blog />} />
+        <Route path="/blogs" element={<Blog />} />
         <Route path="/blog/:slug" element={<Post />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="*" element={<NotFound />} />
