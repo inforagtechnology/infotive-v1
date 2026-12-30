@@ -428,3 +428,28 @@
   flex-shrink:0;
   
 }
+
+.fs3-more-countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.fs3-more-countries a {
+  padding: 6px 11px;
+  border: 1px solid rgb(233, 233, 233);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #080d10;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.fs3-more-countries a:hover {
+  border-color: #ff7a00;
+  color: #ff7a00;
+}

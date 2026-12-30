@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#006C35"/>
+  <!-- Minimalist white sword & band emblem -->
+  <rect x="210" y="378" width="445" height="22" rx="11" fill="#FFFFFF"/>
+  <rect x="615" y="352" width="16" height="74" rx="6" fill="#FFFFFF"/>
+  <path d="M631 380h36c14 0 24 8 24 10s-10 10-24 10h-36z" fill="#FFFFFF"/>
+  <text x="450" y="295" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="96" font-weight="700" letter-spacing="10">KSA</text>
+</svg>
