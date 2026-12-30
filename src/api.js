@@ -16,8 +16,15 @@ function configurationError() {
 }
 
 function normalizePost(post) {
-  return post && {
-    ...post, _id: post.id, createdAt: post.created_at, updatedAt: post.updated_at,
+  if (!post) return post;
+  const createdMs = post.created_at ? new Date(post.created_at).getTime() : 0;
+  const isScheduled = post.status === 'published' && Number.isFinite(createdMs) && createdMs > Date.now();
+  return {
+    ...post,
+    _id: post.id,
+    createdAt: post.created_at,
+    updatedAt: post.updated_at,
+    isScheduled,
     readTime: Math.max(1, Math.ceil(String(post.content || '').split(/\s+/).length / 200)),
   };
 }
@@ -98,6 +105,23 @@ async function savePost(url, options, editing) {
   const uploaded = await uploadPostImage(formData);
   if (uploaded) image = uploaded;
 
+  const rawStatus = String(formData.get('status') || 'published');
+  const rawScheduledAt = String(formData.get('scheduledAt') || '').trim();
+  const nowIso = new Date().toISOString();
+
+  let dbStatus = rawStatus === 'scheduled' ? 'published' : rawStatus;
+  let scheduledCreatedAt = null;
+  if (rawStatus === 'scheduled') {
+    const parsed = rawScheduledAt ? new Date(rawScheduledAt) : null;
+    if (!parsed || Number.isNaN(parsed.getTime()) || parsed.getTime() <= Date.now()) {
+      const error = new Error('Please choose a future date and time to schedule this post.');
+      error.status = 400;
+      throw error;
+    }
+    scheduledCreatedAt = parsed.toISOString();
+    dbStatus = 'published';
+  }
+
   const fields = {
     title,
     slug,
@@ -107,10 +131,15 @@ async function savePost(url, options, editing) {
     category: String(formData.get('category') || 'Development'),
     tags: String(formData.get('tags') || '').split(',').map((tag) => tag.trim()).filter(Boolean),
     author: String(formData.get('author') || 'Infotive Team'),
-    status: String(formData.get('status') || 'published'),
+    status: dbStatus,
     featured: String(formData.get('featured')) === 'true',
-    updated_at: new Date().toISOString(),
+    updated_at: nowIso,
   };
+  if (scheduledCreatedAt) {
+    fields.created_at = scheduledCreatedAt;
+  } else if (rawStatus === 'published' && formData.get('publishNow') === 'true') {
+    fields.created_at = nowIso;
+  }
 
   let result;
   if (editing) {
@@ -217,15 +246,24 @@ export async function api(url, options = {}) {
       const category = queryParam(url, 'category');
       const limit = Math.min(Math.max(Number(queryParam(url, 'limit')) || 100, 1), 200);
       let query = supabase.from('posts').select('*');
-      if (status === 'published') query = query.eq('status', 'published');
-      else if (status === 'draft') query = query.eq('status', 'draft');
+      if (status === 'published') {
+        query = query.eq('status', 'published').lte('created_at', new Date().toISOString());
+      } else if (status === 'draft') {
+        query = query.eq('status', 'draft');
+      }
             if (category && category !== 'All') query = query.eq('category', category);
       const { data, error } = await query.order('featured', { ascending: false }).order('created_at', { ascending: false }).limit(limit);
       throwSupabaseError(error);
       return normalizePosts(data);
     }
     if (parts.length === 2 && (!options.method || options.method === 'GET')) {
-      const { data, error } = await supabase.from('posts').select('*').eq('slug', parts[1]).neq('status', 'draft').maybeSingle();
+      const { data, error } = await supabase
+        .from('posts')
+        .select('*')
+        .eq('slug', parts[1])
+        .neq('status', 'draft')
+        .lte('created_at', new Date().toISOString())
+        .maybeSingle();
       throwSupabaseError(error);
       if (!data) {
         const err = new Error('Post not found');

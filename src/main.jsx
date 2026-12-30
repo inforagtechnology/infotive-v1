@@ -48,7 +48,9 @@ function NotFound() {
 function App() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
     trackPageView(pathname);
   }, [pathname]);
 
@@ -88,7 +90,10 @@ function App() {
             }
           />
         ))}
+        <Route path="/blog" element={<Blog />} />
         <Route path="/blogs" element={<Blog />} />
+        <Route path="/blog/category/:category" element={<Blog />} />
+        <Route path="/blog/:category/:slug" element={<Post />} />
         <Route path="/blog/:slug" element={<Post />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="*" element={<NotFound />} />

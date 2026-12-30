@@ -1,6 +1,7 @@
 import useLegacy from '../useLegacy.js';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar.jsx';
+import PortfolioShowcase from '../components/PortfolioShowcase.jsx';
 //import GlobalPresenceMap from '../components/GlobalPresenceMap.jsx';
 import { run } from '../useLegacy.js';
 //import AiHero from '../components/AiHero.jsx'
@@ -168,6 +169,7 @@ export default function Index() {
       {" "}
     </div>
     {" "}
+    <PortfolioShowcase />
     {" "}
     <div className={"space-page"}>
       {" "}

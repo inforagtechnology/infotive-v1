@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, getToken, setToken as storeToken, supabase, useFetch } from './api.js';
 import { RichContent } from './Blog.jsx';
+import { getPostUrl } from './blogUtils.js';
 import GlobalPresenceMap from './components/GlobalPresenceMap.jsx';
 import { supabase as db } from './api.js';
 import Writers from './Writers.jsx';
@@ -10,8 +11,55 @@ import SiteLayout from './components/SiteLayout.jsx';
 import './blog.css';
 import './admin.css';
 
-const CATEGORIES = ['Design', 'Development', 'Business Intelligence', 'News', 'Analytics', 'Strategy'];
+const CATEGORIES = [
+  'AI Automation',
+  'Development',
+  'Design',
+  'Web Design & Dev',
+  'SEO',
+  'Digital Marketing',
+  'Strategy',
+  'Analytics',
+  'Business Intelligence',
+  'News',
+];
 const RANGES = [7, 14, 30, 90];
+
+function splitFaqsFromContent(raw = '') {
+  const text = String(raw || '').replace(/\r\n/g, '\n');
+  const headingMatch = text.match(/(?:^|\n)(##\s+(?:frequently asked questions|faqs?)\s*(?:\n|$))/i);
+  if (!headingMatch || headingMatch.index === undefined) {
+    return { bodyContent: text, faqs: [] };
+  }
+  const start = headingMatch.index;
+  const afterHeading = text.slice(start + headingMatch[0].length);
+  const nextH2 = afterHeading.search(/\n##\s+/);
+  const faqBlock = nextH2 === -1 ? afterHeading : afterHeading.slice(0, nextH2);
+  const restAfter = nextH2 === -1 ? '' : afterHeading.slice(nextH2);
+  const bodyContent = `${text.slice(0, start).trimEnd()}${restAfter ? `\n\n${restAfter.trimStart()}` : ''}`.trim();
+
+  const faqs = [];
+  const parts = faqBlock.split(/\n?###\s+/).map((s) => s.trim()).filter(Boolean);
+  parts.forEach((part) => {
+    const nl = part.indexOf('\n');
+    if (nl === -1) return;
+    const q = part.slice(0, nl).replace(/\*\*/g, '').trim();
+    const a = part.slice(nl + 1).trim();
+    if (q || a) faqs.push({ q, a });
+  });
+  return { bodyContent, faqs };
+}
+
+function mergeFaqsIntoContent(bodyContent = '', faqs = []) {
+  const cleanBody = String(bodyContent || '').trimEnd();
+  const validFaqs = (faqs || []).filter((f) => f && f.q.trim() && f.a.trim());
+  if (!validFaqs.length) return cleanBody;
+  const faqMarkdown = [
+    '## Frequently Asked Questions',
+    ...validFaqs.map((f) => `### ${f.q.trim()}\n${f.a.trim()}`),
+  ].join('\n\n');
+  return cleanBody ? `${cleanBody}\n\n${faqMarkdown}` : faqMarkdown;
+}
 
 /* ── Minimal Crisp SVG Icons ──────────────────────────────────────── */
 const Icon = ({ name, size = 17 }) => {
@@ -47,6 +95,20 @@ function fmtUptime(sec = 0) {
 function fmtDate(iso) {
   if (!iso) return '';
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function fmtDateTime(iso) {
+  if (!iso) return '';
+  return new Date(iso).toLocaleString('en-US', {
+    month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit',
+  });
+}
+
+function toDateTimeLocal(iso) {
+  const d = iso ? new Date(iso) : new Date(Date.now() + 3600 * 1000 * 24);
+  if (Number.isNaN(d.getTime())) return '';
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
 function vitalRating(name, val) {
@@ -211,11 +273,11 @@ export default function Admin() {
     db?.auth.getUser().then(async ({ data }) => {
       if (!data.user) return setRole(null);
       const res = await db.from('admin_users').select('role').eq('email', data.user.email).maybeSingle();
-      const next = res.data?.role || 'admin';
+      const next = res.data?.role || 'editor';
       setRole(next);
-      if (next === 'editor') setTab('blogs');
+      if (next === 'editor') setTab((t) => (t === 'overview' ? 'blogs' : t));
     });
-  }, [adminUser]);
+  }, [adminUser, token]);
   const [tab, setTab] = useState('overview');
   const [days, setDays] = useState(30);
   const [role, setRole] = useState(null);
@@ -230,14 +292,20 @@ export default function Admin() {
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState({
     title: '', slug: '', excerpt: '', content: '', category: 'Development',
-    tags: '', author: 'Infotive Team', status: 'published', featured: false, imageUrl: '',
+    tags: '', author: 'Infotive Team', status: 'published', featured: false, imageUrl: '', scheduledAt: '',
   });
+  const [faqs, setFaqs] = useState([]);
+  const [inlineUploading, setInlineUploading] = useState(false);
+  const inlineImgRef = useRef(null);
+  const DRAFT_KEY = 'iv-admin-draft-v1';
+  const [savedDraft, setSavedDraft] = useState(null);
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState('');
   const [removeImage, setRemoveImage] = useState(false);
   const [saving, setSaving] = useState(false);
   const [blogSearch, setBlogSearch] = useState('');
   const [blogFilter, setBlogFilter] = useState('all');
+  const [blogCategory, setBlogCategory] = useState('all');
   const [deleteTarget, setDeleteTarget] = useState(null);
   const contentRef = useRef(null);
 
@@ -258,9 +326,13 @@ export default function Admin() {
     if (!token) return;
     api('/auth/me')
       .then((res) => setAdminUser(res.user || 'Admin'))
-      .catch(() => {
+      .catch((err) => {
         storeToken('');
         setAuthToken('');
+        setAlert({
+          type: 'err',
+          text: err?.message || 'Unable to verify admin access. Please check Supabase admin_users permissions.',
+        });
       });
   }, [token]);
 
@@ -323,29 +395,43 @@ export default function Admin() {
     setEditing(null);
     setForm({
       title: '', slug: '', excerpt: '', content: '', category: 'Development',
-      tags: '', author: 'Infotive Team', status: 'published', featured: false, imageUrl: '',
+      tags: '', author: 'Infotive Team', status: 'published', featured: false, imageUrl: '', scheduledAt: '',
     });
+    setFaqs([]);
     setImageFile(null);
     setImagePreview('');
     setRemoveImage(false);
     setTab('editor');
     setSidebarOpen(false);
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.form?.title || parsed?.form?.content || parsed?.faqs?.length) {
+          setSavedDraft(parsed);
+        }
+      }
+    } catch { /* ignore */ }
   };
 
   const startEditPost = (post) => {
+    setSavedDraft(null);
+    const { bodyContent, faqs: extractedFaqs } = splitFaqsFromContent(post.content || '');
     setEditing(post);
     setForm({
       title: post.title || '',
       slug: post.slug || '',
       excerpt: post.excerpt || '',
-      content: post.content || '',
+      content: bodyContent,
       category: post.category || 'Development',
       tags: (post.tags || []).join(', '),
       author: post.author || 'Infotive Team',
-      status: post.status || 'published',
+      status: post.isScheduled ? 'scheduled' : (post.status || 'published'),
       featured: Boolean(post.featured),
       imageUrl: post.image && /^https?:\/\//i.test(post.image) ? post.image : '',
+      scheduledAt: post.isScheduled ? toDateTimeLocal(post.createdAt) : '',
     });
+    setFaqs(extractedFaqs);
     setImageFile(null);
     setImagePreview(post.image || '');
     setRemoveImage(false);
@@ -375,6 +461,61 @@ export default function Admin() {
     }, 0);
   };
 
+  const handleInlineImageUpload = async (file) => {
+    if (!file || !supabase) return;
+    setInlineUploading(true);
+    try {
+      const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+      const path = `posts/${crypto.randomUUID()}.${ext}`;
+      const { error } = await supabase.storage.from('post-images').upload(path, file, {
+        cacheControl: '3600',
+        upsert: false,
+      });
+      if (error) throw error;
+      const publicUrl = supabase.storage.from('post-images').getPublicUrl(path).data.publicUrl;
+      const alt = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim() || 'Article image';
+      const snippet = `\n\n![${alt}](${publicUrl})\n\n`;
+      const el = contentRef.current;
+      const start = el ? el.selectionStart : form.content.length;
+      const end = el ? el.selectionEnd : form.content.length;
+      const next = form.content.slice(0, start) + snippet + form.content.slice(end);
+      setForm((f) => ({ ...f, content: next }));
+      showMsg('ok', 'Inline image uploaded & inserted!');
+      setTimeout(() => {
+        if (el) {
+          el.focus();
+          el.setSelectionRange(start + snippet.length, start + snippet.length);
+        }
+      }, 0);
+    } catch (err) {
+      showMsg('err', err?.message || 'Failed to upload inline image.');
+    } finally {
+      setInlineUploading(false);
+      if (inlineImgRef.current) inlineImgRef.current.value = '';
+    }
+  };
+
+  const moveFaq = (idx, dir) => {
+    setFaqs((list) => {
+      const nextIdx = idx + dir;
+      if (nextIdx < 0 || nextIdx >= list.length) return list;
+      const copy = [...list];
+      [copy[idx], copy[nextIdx]] = [copy[nextIdx], copy[idx]];
+      return copy;
+    });
+  };
+
+  useEffect(() => {
+    if (tab !== 'editor' || editing) return;
+    if (!form.title.trim() && !form.content.trim() && !faqs.length) return;
+    const timer = setTimeout(() => {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ form, faqs, savedAt: Date.now() }));
+      } catch { /* ignore storage quota */ }
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [tab, editing, form, faqs]);
+
   const handleSavePost = async (e) => {
     e.preventDefault();
     if (!form.title.trim() || !form.content.trim()) {
@@ -383,7 +524,12 @@ export default function Admin() {
     setSaving(true);
     try {
       const fd = new FormData();
-      Object.entries(form).forEach(([k, v]) => fd.append(k, String(v)));
+      const finalContent = mergeFaqsIntoContent(form.content, faqs);
+      const payload = { ...form, content: finalContent };
+      Object.entries(payload).forEach(([k, v]) => fd.append(k, String(v)));
+      if (form.status === 'published' && editing?.isScheduled) {
+        fd.append('publishNow', 'true');
+      }
       if (imageFile) fd.append('image', imageFile);
       if (removeImage) fd.append('removeImage', 'true');
 
@@ -391,7 +537,12 @@ export default function Admin() {
         method: editing ? 'PUT' : 'POST',
         body: fd,
       });
-      showMsg('ok', editing ? `Updated "${saved.title}"` : `Published "${saved.title}"`);
+      const verb = saved.isScheduled ? 'Scheduled' : editing ? 'Updated' : 'Published';
+      showMsg('ok', `${verb} "${saved.title}"${saved.isScheduled ? ` for ${fmtDateTime(saved.createdAt)}` : ''}`);
+      if (!editing) {
+        try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
+        setSavedDraft(null);
+      }
       reloadPosts();
       reloadOverview();
       setEditing(saved);
@@ -461,12 +612,13 @@ export default function Admin() {
     const list = posts || [];
     const q = blogSearch.trim().toLowerCase();
     return list.filter((p) => {
-      const status = p.status || 'published';
-      if (blogFilter !== 'all' && status !== blogFilter) return false;
+      const displayStatus = p.isScheduled ? 'scheduled' : (p.status || 'published');
+      if (blogFilter !== 'all' && displayStatus !== blogFilter) return false;
+      if (blogCategory !== 'all' && (p.category || 'Development') !== blogCategory) return false;
       if (!q) return true;
       return (p.title || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q);
     });
-  }, [posts, blogSearch, blogFilter]);
+  }, [posts, blogSearch, blogFilter, blogCategory]);
 
   const wordCount = useMemo(() => form.content.trim().split(/\s+/).filter(Boolean).length, [form.content]);
   const estReadTime = Math.max(1, Math.ceil(wordCount / 200));
@@ -937,7 +1089,7 @@ export default function Admin() {
                   <div className="adm-stat-rows">
                     {overview.topPosts.map((p) => (
                       <div key={p._id} className="adm-stat-row">
-                        <Link to={`/blog/${p.slug}`} target="_blank" rel="noreferrer" style={{ color: '#e2e8f0', textDecoration: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '68%' }}>
+                        <Link to={getPostUrl(p)} target="_blank" rel="noreferrer" style={{ color: '#e2e8f0', textDecoration: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '68%' }}>
                           {p.title}
                         </Link>
                         <strong style={{ color: '#ff9c42' }}>{p.views || 0} views</strong>
@@ -987,22 +1139,34 @@ export default function Admin() {
         {/* ── TAB: BLOGS LIST ───────────────────────────────────────── */}
         {tab === 'blogs' && (
           <div className="adm-card">
-            <div className="adm-card-head" style={{ flexWrap: 'wrap' }}>
+            <div className="adm-card-head" style={{ flexWrap: 'wrap', gap: 10 }}>
               <div className="adm-range">
-                {['all', 'published', 'draft'].map((st) => (
+                {['all', 'published', 'scheduled', 'draft'].map((st) => (
                   <button key={st} type="button" className={blogFilter === st ? 'is-active' : ''} onClick={() => setBlogFilter(st)} style={{ textTransform: 'capitalize' }}>
                     {st}
                   </button>
                 ))}
               </div>
-              <input
-                type="search"
-                className="adm-input"
-                placeholder="Search blogs..."
-                value={blogSearch}
-                onChange={(e) => setBlogSearch(e.target.value)}
-                style={{ maxWidth: 260, padding: '8px 12px' }}
-              />
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                <select
+                  className="adm-select"
+                  value={blogCategory}
+                  onChange={(e) => setBlogCategory(e.target.value)}
+                  aria-label="Filter blogs by category"
+                  style={{ width: 'auto', minWidth: 160, padding: '8px 12px' }}
+                >
+                  <option value="all">All Categories</option>
+                  {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                </select>
+                <input
+                  type="search"
+                  className="adm-input"
+                  placeholder="Search blogs..."
+                  value={blogSearch}
+                  onChange={(e) => setBlogSearch(e.target.value)}
+                  style={{ maxWidth: 240, padding: '8px 12px' }}
+                />
+              </div>
             </div>
 
             {filteredPosts.length === 0 ? (
@@ -1046,15 +1210,21 @@ export default function Admin() {
                         </td>
                         <td style={{ color: '#cbd5e1' }}>{p.category || 'Development'}</td>
                         <td>
-                          <button type="button" className={`adm-status-pill ${p.status || 'published'}`} onClick={() => togglePostStatus(p)} title="Click to toggle status">
-                            {p.status || 'published'}
+                          <button
+                            type="button"
+                            className={`adm-status-pill ${p.isScheduled ? 'scheduled' : (p.status || 'published')}`}
+                            style={p.isScheduled ? { background: 'rgba(255,122,0,0.16)', color: '#ff9c42', borderColor: 'rgba(255,122,0,0.35)' } : undefined}
+                            onClick={() => togglePostStatus(p)}
+                            title={p.isScheduled ? `Scheduled for ${fmtDateTime(p.createdAt)} — click to move to draft` : 'Click to toggle status'}
+                          >
+                            {p.isScheduled ? 'Scheduled' : (p.status || 'published')}
                           </button>
                         </td>
                         <td style={{ color: '#ff9c42', fontWeight: 600 }}>{p.views || 0}</td>
-                        <td style={{ color: '#9aa6b2', whiteSpace: 'nowrap' }}>{fmtDate(p.createdAt)}</td>
+                        <td style={{ color: '#9aa6b2', whiteSpace: 'nowrap' }}>{p.isScheduled ? fmtDateTime(p.createdAt) : fmtDate(p.createdAt)}</td>
                         <td>
                           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}>
-                            <Link to={`/blog/${p.slug}`} target="_blank" rel="noreferrer" className="adm-btn adm-btn-sm" title="View live">
+                            <Link to={getPostUrl(p)} target="_blank" rel="noreferrer" className="adm-btn adm-btn-sm" title="View live">
                               <Icon name="external" size={14} />
                             </Link>
                             <button type="button" className="adm-btn adm-btn-sm" onClick={() => startEditPost(p)} title="Edit">
@@ -1078,6 +1248,48 @@ export default function Admin() {
         {tab === 'editor' && (
           <form onSubmit={handleSavePost} className="adm-editor-layout">
             <div className="adm-card">
+              {!editing && savedDraft && (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 12,
+                    flexWrap: 'wrap',
+                    padding: '10px 14px',
+                    marginBottom: 14,
+                    borderRadius: 12,
+                    border: '1px solid rgba(255,122,0,0.35)',
+                    background: 'rgba(255,122,0,0.08)',
+                    fontSize: 13,
+                  }}
+                >
+                  <span>Unsaved draft found{savedDraft.form?.title ? `: "${savedDraft.form.title}"` : ''}.</span>
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <button
+                      type="button"
+                      className="adm-btn adm-btn-sm adm-btn-primary"
+                      onClick={() => {
+                        setForm((f) => ({ ...f, ...(savedDraft.form || {}) }));
+                        setFaqs(Array.isArray(savedDraft.faqs) ? savedDraft.faqs : []);
+                        setSavedDraft(null);
+                      }}
+                    >
+                      Restore
+                    </button>
+                    <button
+                      type="button"
+                      className="adm-btn adm-btn-sm"
+                      onClick={() => {
+                        try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
+                        setSavedDraft(null);
+                      }}
+                    >
+                      Discard
+                    </button>
+                  </div>
+                </div>
+              )}
               <div className="adm-field">
                 <label>Blog Title *</label>
                 <input
@@ -1137,6 +1349,22 @@ export default function Admin() {
                   <button type="button" className="adm-tool-btn" onClick={() => insertMarkdown('- ', '\n')}>List</button>
                   <button type="button" className="adm-tool-btn" onClick={() => insertMarkdown('```\n', '\n```')}>Code</button>
                   <button type="button" className="adm-tool-btn" onClick={() => insertMarkdown('[Link text](https://', ')')}>Link</button>
+                  <button
+                    type="button"
+                    className="adm-tool-btn"
+                    disabled={inlineUploading}
+                    onClick={() => inlineImgRef.current?.click()}
+                    title="Upload & insert an inline image"
+                  >
+                    {inlineUploading ? 'Uploading…' : 'Image'}
+                  </button>
+                  <input
+                    ref={inlineImgRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    style={{ display: 'none' }}
+                    onChange={(e) => handleInlineImageUpload(e.target.files?.[0])}
+                  />
                 </div>
                 <textarea
                   ref={contentRef}
@@ -1148,11 +1376,138 @@ export default function Admin() {
                 />
               </div>
 
+              {/* ── FAQ Builder ── */}
+              <div className="adm-field" style={{ border: '1px solid rgba(255,122,0,0.22)', borderRadius: 14, padding: 14, background: 'rgba(255,122,0,0.03)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: faqs.length ? 12 : 4, flexWrap: 'wrap' }}>
+                  <div>
+                    <label style={{ margin: 0, display: 'block' }}>FAQs — Frequently Asked Questions</label>
+                    <span style={{ fontSize: 12, color: '#8492a0' }}>
+                      Blog page par collapsible accordion + Google FAQPage SEO schema ban jayega.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="iv-btn-ghost"
+                    style={{ padding: '7px 13px', fontSize: 13 }}
+                    onClick={() => setFaqs((list) => [...list, { q: '', a: '' }])}
+                  >
+                    <Icon name="plus" size={14} /> Add FAQ
+                  </button>
+                </div>
+
+                {faqs.map((item, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      display: 'grid',
+                      gap: 8,
+                      padding: 12,
+                      borderRadius: 12,
+                      border: '1px solid rgba(148,163,184,0.22)',
+                      marginBottom: idx === faqs.length - 1 ? 0 : 10,
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                      <span style={{ fontSize: 12, fontWeight: 600, color: '#ff7a00' }}>FAQ #{idx + 1}</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => moveFaq(idx, -1)}
+                          aria-label={`Move FAQ ${idx + 1} up`}
+                          title="Move up"
+                          style={{
+                            border: '1px solid rgba(148,163,184,0.3)',
+                            background: 'transparent',
+                            color: idx === 0 ? '#64748b' : 'inherit',
+                            padding: '3px 8px',
+                            borderRadius: 7,
+                            fontSize: 12,
+                            cursor: idx === 0 ? 'not-allowed' : 'pointer',
+                            opacity: idx === 0 ? 0.5 : 1,
+                          }}
+                        >
+                          ↑
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === faqs.length - 1}
+                          onClick={() => moveFaq(idx, 1)}
+                          aria-label={`Move FAQ ${idx + 1} down`}
+                          title="Move down"
+                          style={{
+                            border: '1px solid rgba(148,163,184,0.3)',
+                            background: 'transparent',
+                            color: idx === faqs.length - 1 ? '#64748b' : 'inherit',
+                            padding: '3px 8px',
+                            borderRadius: 7,
+                            fontSize: 12,
+                            cursor: idx === faqs.length - 1 ? 'not-allowed' : 'pointer',
+                            opacity: idx === faqs.length - 1 ? 0.5 : 1,
+                          }}
+                        >
+                          ↓
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setFaqs((list) => list.filter((_, i) => i !== idx))}
+                          aria-label={`Remove FAQ ${idx + 1}`}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 4,
+                            border: 'none',
+                            background: 'rgba(244,63,94,0.12)',
+                            color: '#f43f5e',
+                            padding: '4px 9px',
+                            borderRadius: 8,
+                            fontSize: 12,
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <Icon name="trash" size={13} /> Remove
+                        </button>
+                      </div>
+                    </div>
+                    <input
+                      className="adm-input"
+                      placeholder="Question (e.g., How much does custom AI automation cost?)"
+                      value={item.q}
+                      onChange={(e) =>
+                        setFaqs((list) => list.map((it, i) => (i === idx ? { ...it, q: e.target.value } : it)))
+                      }
+                    />
+                    <textarea
+                      className="adm-textarea"
+                      style={{ minHeight: 74 }}
+                      placeholder="Answer..."
+                      value={item.a}
+                      onChange={(e) =>
+                        setFaqs((list) => list.map((it, i) => (i === idx ? { ...it, a: e.target.value } : it)))
+                      }
+                    />
+                  </div>
+                ))}
+              </div>
+
               <div className="adm-row-2">
                 <div className="adm-field">
                   <label>Status</label>
-                  <select className="adm-select" value={form.status} onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}>
-                    <option value="published">Published (Live)</option>
+                  <select
+                    className="adm-select"
+                    value={form.status}
+                    onChange={(e) => {
+                      const next = e.target.value;
+                      setForm((f) => ({
+                        ...f,
+                        status: next,
+                        scheduledAt: next === 'scheduled' && !f.scheduledAt ? toDateTimeLocal() : f.scheduledAt,
+                      }));
+                    }}
+                  >
+                    <option value="published">Published (Live now)</option>
+                    <option value="scheduled">Scheduled (Publish later)</option>
                     <option value="draft">Draft (Hidden)</option>
                   </select>
                 </div>
@@ -1169,9 +1524,32 @@ export default function Admin() {
                 </div>
               </div>
 
+              {form.status === 'scheduled' && (
+                <div className="adm-field" style={{ border: '1px solid rgba(255,122,0,0.3)', borderRadius: 12, padding: 12, background: 'rgba(255,122,0,0.06)' }}>
+                  <label style={{ color: '#ff9c42' }}>Publish Date &amp; Time *</label>
+                  <input
+                    type="datetime-local"
+                    className="adm-input"
+                    min={toDateTimeLocal(new Date(Date.now() + 60 * 1000).toISOString())}
+                    value={form.scheduledAt}
+                    onChange={(e) => setForm((f) => ({ ...f, scheduledAt: e.target.value }))}
+                    required
+                  />
+                  <span style={{ fontSize: 12, color: '#8492a0', marginTop: 4, display: 'block' }}>
+                    Yeh blog set kiye gaye time se pehle public site par nahi dikhega, aur time aate hi automatically live ho jayega.
+                  </span>
+                </div>
+              )}
+
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 8 }}>
                 <button type="submit" className="adm-btn adm-btn-primary" disabled={saving}>
-                  {saving ? 'Saving…' : editing ? 'Update Blog Post' : 'Publish Blog Post'}
+                  {saving
+                    ? 'Saving…'
+                    : form.status === 'scheduled'
+                      ? (editing ? 'Update Schedule' : 'Schedule Blog Post')
+                      : editing
+                        ? 'Update Blog Post'
+                        : 'Publish Blog Post'}
                 </button>
                 <button type="button" className="adm-btn" onClick={() => switchTab('blogs')}>Cancel</button>
               </div>
@@ -1232,18 +1610,27 @@ export default function Admin() {
                   <h2>Live Preview</h2>
                   <span className="iv-cat-badge">{form.category}</span>
                 </div>
-                <div className="adm-preview-box">
-                  <h2 style={{ margin: '0 0 8px', fontSize: 24, lineHeight: 1.2 }}>
+                <div
+                  className="adm-preview-box iv-blog-root"
+                  style={{
+                    background: '#ffffff',
+                    color: '#080d10',
+                    borderRadius: 16,
+                    border: '1px solid #e6e8ec',
+                    padding: 22,
+                  }}
+                >
+                  <h2 style={{ margin: '0 0 8px', fontSize: 24, lineHeight: 1.2, color: '#080d10' }}>
                     {form.title || 'Your blog headline appears here'}
                   </h2>
-                  <div style={{ fontSize: 12, color: '#8492a0', marginBottom: 16 }}>
+                  <div style={{ fontSize: 12.5, color: '#55606a', marginBottom: 16 }}>
                     By {form.author || 'Infotive Team'} • ~{estReadTime} min read
                   </div>
                   {imagePreview && <img src={imagePreview} alt="" style={{ width: '100%', maxHeight: 190, objectFit: 'cover', borderRadius: 12, marginBottom: 16 }} />}
-                  {form.content ? (
-                    <RichContent content={form.content} />
+                  {form.content || faqs.some((f) => f.q.trim() && f.a.trim()) ? (
+                    <RichContent content={mergeFaqsIntoContent(form.content, faqs)} />
                   ) : (
-                    <p style={{ color: '#7c8a96', fontSize: 14 }}>Start typing in the editor to see your formatted article live.</p>
+                    <p style={{ color: '#64707a', fontSize: 14 }}>Start typing in the editor to see your formatted article live.</p>
                   )}
                 </div>
               </div>

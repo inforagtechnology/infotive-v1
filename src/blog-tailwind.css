@@ -1,0 +1,75 @@
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+
+@theme {
+  --color-paper: #ffffff;
+  --color-mist: #f5f6f7;
+  --color-ink: #080d10;
+  --color-ink-soft: #11181d;
+  --color-accent: #ff7a00;
+  --color-accent-hover: #ff922e;
+  --color-accent-dark: #c25700;
+  --font-sans: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+}
+
+.iv-blog-root {
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  color: #080d10;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Line clamping helpers */
+.iv-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.iv-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Hide horizontal scrollbar on category pill strip on mobile */
+.iv-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.iv-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle architectural paper grid matching Infotive's signature brand aesthetic */
+.iv-paper-grid {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(255, 122, 0, 0.08), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(8, 13, 16, 0.03), transparent 40%),
+    linear-gradient(to right, rgba(8, 13, 16, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 13, 16, 0.032) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+}
+
+.iv-text-balance {
+  text-wrap: balance;
+}
+
+/* Shimmer skeleton */
+@keyframes iv-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.iv-skeleton {
+  background: linear-gradient(90deg, #f0f1f3 25%, #e6e8eb 50%, #f0f1f3 75%);
+  background-size: 200% 100%;
+  animation: iv-shimmer 1.4s ease-in-out infinite;
+}

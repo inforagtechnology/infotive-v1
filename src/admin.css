@@ -961,3 +961,72 @@
 .adm-light :is(.adm-btn-primary,.adm-range button.is-active){background:#ff7a00;color:#111a21!important}
 .adm-light .adm-btn-danger{color:#c0233c}
 .adm-light .adm-bar-track{background:#e9ebed}
+
+/* Sleek custom scrollbars for Admin sidebar & inner scrollable panels */
+.adm-root,
+.adm-root *,
+.adm-root .adm-sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+}
+
+.adm-root ::-webkit-scrollbar,
+.adm-root .adm-sidebar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.adm-root ::-webkit-scrollbar-button,
+.adm-root .adm-sidebar::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.adm-root ::-webkit-scrollbar-track,
+.adm-root .adm-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.adm-root ::-webkit-scrollbar-thumb,
+.adm-root .adm-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.adm-root ::-webkit-scrollbar-thumb:hover,
+.adm-root .adm-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 122, 0, 0.65);
+}
+
+.adm-root .adm-sidebar:not(:hover) {
+  scrollbar-color: transparent transparent;
+}
+
+.adm-root .adm-sidebar:not(:hover)::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.adm-root.adm-light,
+.adm-root.adm-light * {
+  scrollbar-color: rgba(17, 26, 33, 0.18) transparent;
+}
+
+.adm-root.adm-light ::-webkit-scrollbar-thumb,
+.adm-root.adm-light .adm-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(17, 26, 33, 0.18);
+}
+
+.adm-root.adm-light ::-webkit-scrollbar-thumb:hover,
+.adm-root.adm-light .adm-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 122, 0, 0.72);
+}
+
+.adm-root.adm-light .adm-sidebar:not(:hover) {
+  scrollbar-color: transparent transparent;
+}
+
+.adm-root.adm-light .adm-sidebar:not(:hover)::-webkit-scrollbar-thumb {
+  background: transparent;
+}
