@@ -1,7 +1,10 @@
 import SiteExtras from './SiteExtras.jsx';
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import routes from './routes.js';
 import Footer from './components/Footer.jsx';
 import { initWebVitals, trackPageView } from './analytics.js';
@@ -10,6 +13,7 @@ import { supabase } from './api.js';
 const Blog = lazy(() => import('./Blog.jsx').then((m) => ({ default: m.Blog })));
 const Post = lazy(() => import('./Blog.jsx').then((m) => ({ default: m.Post })));
 const Admin = lazy(() => import('./Admin.jsx'));
+
 function NotFound() {
   return (
     <main
@@ -47,7 +51,49 @@ function NotFound() {
 
 function App() {
   const { pathname } = useLocation();
+  const lenisRef = useRef(null);
+  const isAdmin = pathname.startsWith('/admin');
+
+  // Smooth inertia scrolling (Lenis) across public site pages
   useEffect(() => {
+    if (isAdmin) return undefined;
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return undefined;
+
+    const lenis = new Lenis({
+      lerp: 0.08,
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.5,
+    });
+    lenisRef.current = lenis;
+
+    // Keep GSAP ScrollTrigger (if loaded on legacy pages) in sync with Lenis
+    lenis.on('scroll', () => {
+      if (window.ScrollTrigger && typeof window.ScrollTrigger.update === 'function') {
+        window.ScrollTrigger.update();
+      }
+    });
+
+    let rafId;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, [isAdmin]);
+
+  // Reset scroll cleanly to top on every route change
+  useEffect(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
@@ -75,30 +121,32 @@ function App() {
   }, []);
 
   return (
-    <Suspense fallback={null}>
-      <SiteExtras />
-      <Routes>
-        {routes.map(([path, Page]) => (
-          <Route
-            key={path}
-            path={path}
-            element={
-              <>
-                <Page key={path} />
-                <Footer />
-              </>
-            }
-          />
-        ))}
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/blogs" element={<Blog />} />
-        <Route path="/blog/category/:category" element={<Blog />} />
-        <Route path="/blog/:category/:slug" element={<Post />} />
-        <Route path="/blog/:slug" element={<Post />} />
-        <Route path="/admin" element={<Admin />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Suspense>
+    <MotionConfig reducedMotion="user">
+      <Suspense fallback={null}>
+        <SiteExtras />
+        <Routes>
+          {routes.map(([path, Page]) => (
+            <Route
+              key={path}
+              path={path}
+              element={
+                <>
+                  <Page key={path} />
+                  <Footer />
+                </>
+              }
+            />
+          ))}
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blogs" element={<Blog />} />
+          <Route path="/blog/category/:category" element={<Blog />} />
+          <Route path="/blog/:category/:slug" element={<Post />} />
+          <Route path="/blog/:slug" element={<Post />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </MotionConfig>
   );
 }
 

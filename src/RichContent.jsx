@@ -258,12 +258,15 @@ export function BlockRenderer({ block, inverted = false }) {
     case 'image':
       return (
         <figure className="my-8 overflow-hidden rounded-3xl border border-[#e5e7eb] bg-[#f5f6f7]">
-          <img
-            src={block.src}
-            alt={block.alt || 'Article visual'}
-            loading="lazy"
-            className="block w-full max-h-[520px] object-cover"
-          />
+          <div className="aspect-[16/10] w-full max-h-[520px] overflow-hidden bg-[#f5f6f7]">
+            <img
+              src={block.src}
+              alt={block.alt || 'Article visual'}
+              loading="lazy"
+              decoding="async"
+              className="block h-full w-full object-cover"
+            />
+          </div>
           {block.caption && (
             <figcaption className="border-t border-[#e5e7eb] bg-white px-5 py-3 text-center text-[13px] text-[#5c6770]">
               {block.caption}

@@ -10,7 +10,7 @@ body {
   width: 100%;
   font-family: "Bricolage Grotesque", sans-serif;
   scrollbar-width: none;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   overflow-x: hidden;
 }
 

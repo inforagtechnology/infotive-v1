@@ -464,7 +464,8 @@
   height: 3px;
   background: linear-gradient(90deg, var(--iv-orange), #ffb067);
   z-index: 60;
-  transition: width 0.08s linear;
+  transform-origin: left center;
+  transition: transform 0.08s linear;
 }
 
 .iv-article-wrap {

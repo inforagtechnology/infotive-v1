@@ -40,6 +40,7 @@ import './blog-tailwind.css';
 export { RichContent } from './RichContent.jsx';
 
 const EASE = [0.22, 1, 0.36, 1];
+const SPRING = { type: 'spring', stiffness: 350, damping: 30, mass: 0.8 };
 
 const SOLUTIONS_LINKS = [
   { label: 'AI Automation & Agents', to: '/services-repo/development/ai_development' },
@@ -67,7 +68,8 @@ function PostCoverImage({ image, title, className = '' }) {
         src={image}
         alt={title}
         loading="lazy"
-        className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 ${className}`}
+        decoding="async"
+        className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] ${className}`}
       />
     );
   }
@@ -76,7 +78,9 @@ function PostCoverImage({ image, title, className = '' }) {
       <img
         src="/infotive/infotive logo-white.png"
         alt={BRAND.fullName}
-        className="h-auto w-36 max-w-[60%] object-contain opacity-80 transition-transform duration-500 group-hover:scale-105"
+        loading="lazy"
+        decoding="async"
+        className="h-auto w-36 max-w-[60%] object-contain opacity-80 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
       />
     </div>
   );
@@ -92,12 +96,13 @@ function FeaturedSpotlight({ post }) {
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: EASE }}
+      whileHover={{ y: -4 }}
+      transition={SPRING}
       className="mb-9"
     >
       <Link
         to={url}
-        className="group relative grid overflow-hidden rounded-3xl border border-[#1d2730] bg-[#080d10] text-white shadow-[0_24px_60px_rgba(8,13,16,0.16)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#ff7a00]/55 hover:shadow-[0_28px_70px_rgba(8,13,16,0.22)] lg:grid-cols-[1.12fr_1fr]"
+        className="group relative grid overflow-hidden rounded-3xl border border-[#1d2730] bg-[#080d10] text-white shadow-[0_24px_60px_rgba(8,13,16,0.16)] transition-[border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#ff7a00]/55 hover:shadow-[0_28px_70px_rgba(8,13,16,0.22)] lg:grid-cols-[1.12fr_1fr]"
       >
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#ff7a00]/20 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
@@ -167,14 +172,16 @@ function ArticleCard({ post, index = 0 }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.24), ease: EASE }}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      whileHover={{ y: -5 }}
+      transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.2), ease: EASE, y: SPRING }}
       className="h-full"
     >
       <Link
         to={url}
-        className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-white shadow-[0_2px_12px_rgba(8,13,16,0.035)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#ff7a00]/55 hover:shadow-[0_24px_48px_rgba(8,13,16,0.1)] ${
+        className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-white shadow-[0_2px_12px_rgba(8,13,16,0.035)] transition-[border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#ff7a00]/55 hover:shadow-[0_24px_48px_rgba(8,13,16,0.1)] ${
           isFeatured ? 'border-[#ff7a00]/55 ring-1 ring-[#ff7a00]/20' : 'border-[#e6e8ec]'
         }`}
       >
@@ -458,7 +465,7 @@ export function Blog() {
                   {isActive && (
                     <motion.span
                       layoutId="iv-active-cat"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      transition={SPRING}
                       className="absolute inset-0 rounded-full bg-[#ff7a00] shadow-[0_6px_18px_rgba(255,122,0,0.28)]"
                       aria-hidden="true"
                     />
@@ -694,7 +701,7 @@ function TableOfContents({ items = [] }) {
         <ListTree size={15} className="text-[#ff7a00]" />
         On this page
       </div>
-      <ul className="space-y-1 p-0 list-none max-h-[340px] overflow-y-auto pr-1">
+      <ul data-lenis-prevent className="space-y-1 p-0 list-none max-h-[340px] overflow-y-auto pr-1">
         {items.map((item) => {
           const isActive = activeId === item.id;
           return (
@@ -796,7 +803,7 @@ export function Post() {
         {/* Slim fixed reading progress bar */}
         <motion.div
           style={{ scaleX }}
-          className="fixed left-0 right-0 top-0 z-[10000] h-[3.5px] origin-left bg-[#ff7a00]"
+          className="fixed left-0 right-0 top-0 z-[10000] h-[3.5px] origin-left bg-[#ff7a00] will-change-transform"
           aria-hidden="true"
         />
 
@@ -901,11 +908,12 @@ export function Post() {
                 {/* LEFT MAIN COLUMN */}
                 <article className="min-w-0">
                   {post.image && (
-                    <div className="mb-8 overflow-hidden rounded-3xl border border-[#e7e9ec] bg-[#0c1216] shadow-[0_8px_30px_rgba(8,13,16,0.06)]">
+                    <div className="mb-8 aspect-[16/9] max-h-[500px] w-full overflow-hidden rounded-3xl border border-[#e7e9ec] bg-[#0c1216] shadow-[0_8px_30px_rgba(8,13,16,0.06)]">
                       <img
                         src={post.image}
                         alt={post.title}
-                        className="block max-h-[500px] w-full object-cover"
+                        decoding="async"
+                        className="block h-full w-full object-cover"
                       />
                     </div>
                   )}
@@ -1012,7 +1020,13 @@ export function Post() {
                   </div>
 
                   {/* In-article Dark CTA Banner */}
-                  <div className="relative mt-10 overflow-hidden rounded-3xl bg-[#080d10] p-7 sm:p-9 text-white shadow-[0_20px_50px_rgba(8,13,16,0.14)]">
+                  <motion.div
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.45, ease: EASE }}
+                    className="relative mt-10 overflow-hidden rounded-3xl bg-[#080d10] p-7 sm:p-9 text-white shadow-[0_20px_50px_rgba(8,13,16,0.14)]"
+                  >
                     <div
                       className="pointer-events-none absolute -right-20 -bottom-20 h-60 w-60 rounded-full bg-[#ff7a00]/20 blur-3xl"
                       aria-hidden="true"
@@ -1036,10 +1050,16 @@ export function Post() {
                         Start a project <ArrowRight size={15} />
                       </Link>
                     </div>
-                  </div>
+                  </motion.div>
 
                   {/* Published By Editorial Card */}
-                  <div className="mt-8 flex flex-col gap-5 rounded-3xl border border-[#e7e9ec] bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.45, ease: EASE }}
+                    className="mt-8 flex flex-col gap-5 rounded-3xl border border-[#e7e9ec] bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7"
+                  >
                     <div className="flex items-start gap-4">
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#080d10] text-white font-bold text-[18px]">
                         <span className="text-[#ff7a00]">I</span>S
@@ -1062,7 +1082,7 @@ export function Post() {
                     >
                       Work with us <ArrowUpRight size={15} />
                     </Link>
-                  </div>
+                  </motion.div>
                 </article>
 
                 {/* RIGHT STICKY SIDEBAR */}
