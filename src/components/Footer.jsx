@@ -84,11 +84,11 @@ Blogs
 {" "}
 <div className={"fs3-country-row"}>
 {" "}
-<a className={"country-details"}>
+<Link to="/locations/estonia" className={"country-details"}>
 {" "}
 <div className={"cd"}>
 {" "}
-<img src={"/footer-images/estonia-flag.webp"} alt={""} className={"c-flag flag1"} />
+<img src={"/footer-images/estonia-flag.webp"} alt={"Estonia flag"} className={"c-flag flag1"} />
 {" "}
 <div className={"country-name-arrow"}>
 {" "}
@@ -104,13 +104,13 @@ ESTONIA, TALLINN
 {" "}
 </div>
 {" "}
-</a>
+</Link>
 {" "}
-<a className={"country-details"}>
+<Link to="/locations/switzerland" className={"country-details"}>
 {" "}
 <div className={"cd"}>
 {" "}
-<img src={"/footer-images/switzerland-flag.webp"} alt={""} className={"c-flag flag2"} />
+<img src={"/footer-images/switzerland-flag.webp"} alt={"Switzerland flag"} className={"c-flag flag2"} />
 {" "}
 <div className={"country-name-arrow"}>
 {" "}
@@ -126,15 +126,17 @@ SWITZERLAND, LUGANO
 {" "}
 </div>
 {" "}
-</a>
+</Link>
 {" "}
 </div>
 {" "}
-<a className={"country-details last-one"}>
+<div className={"fs3-country-row"}>
+{" "}
+<Link to="/locations/united-states" className={"country-details"}>
 {" "}
 <div className={"cd"}>
 {" "}
-<img src={"/footer-images/usa-flag.svg"} alt={""} className={"c-flag flag3"} />
+<img src={"/footer-images/usa-flag.svg"} alt={"United States flag"} className={"c-flag flag1"} />
 {" "}
 <div className={"country-name-arrow"}>
 {" "}
@@ -150,7 +152,42 @@ USA, DOVER
 {" "}
 </div>
 {" "}
-</a>
+</Link>
+{" "}
+<Link to="/locations/ukraine" className={"country-details"}>
+{" "}
+<div className={"cd"}>
+{" "}
+<img src={"/pictures/flags-logo/ukraine-flag.svg"} alt={"Ukraine flag"} className={"c-flag flag2"} />
+{" "}
+<div className={"country-name-arrow"}>
+{" "}
+<p>
+UKRAINE, KYIV
+</p>
+{" "}
+<p>
+<i className={"bi bi-arrow-right-short"} />
+</p>
+{" "}
+</div>
+{" "}
+</div>
+{" "}
+</Link>
+{" "}
+</div>
+{" "}
+<div className={"fs3-more-countries"}>
+<Link to="/locations/saudi-arabia">Saudi Arabia</Link>
+<Link to="/locations/uae">UAE</Link>
+<Link to="/locations/australia">Australia</Link>
+<Link to="/locations/singapore">Singapore</Link>
+<Link to="/locations/japan">Japan</Link>
+<Link to="/locations/uk">UK</Link>
+<Link to="/locations/germany">Germany</Link>
+<Link to="/locations/india">India</Link>
+</div>
 {" "}
 </div>
 {" "}

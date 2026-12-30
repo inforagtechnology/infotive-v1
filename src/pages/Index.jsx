@@ -2510,7 +2510,9 @@ export default function Index() {
           {" "}
         </div>
         {" "}
-        <div className={"team-img team2"} />
+        <div className={"team-img team2"} >
+          <img className={'reveal-media'} src={"/infotive/our-team/G3.png"}  alt={"Team Member"} loading="lazy" decoding="async" />
+        </div>
         {" "}
         <div className={"team-img team3"}>
           {" "}
@@ -2523,6 +2525,7 @@ export default function Index() {
           <img className={"reveal-media"} src={"/infotive/our-team/mens-team.jpeg"} alt={"Team Member"} loading="lazy" decoding="async" />
           {" "}
         </div>
+      
         {" "}
         <div className={"team-img team5"}>
           {" "}
@@ -2533,6 +2536,12 @@ export default function Index() {
         <div className={"team-img team6"}>
           {" "}
           <img className={"reveal-media"} src={"/infotive/our-team/All-team-meaber.jpeg"} alt={"Team Member"} loading="lazy" decoding="async" />
+          {" "}
+        </div>
+        {" "}
+         <div className={"team-img team7"}>
+          {" "}
+          <img className={"reveal-media"} src={"/infotive/our-team/Hr-team.jpeg"} alt={"Team Member"} loading="lazy" decoding="async" />
           {" "}
         </div>
         {" "}
@@ -2570,15 +2579,16 @@ export default function Index() {
         {" "}
         <div className={"team-img team9"} />
         {" "}
-        <div className={"team-img team10"}>
+        {/* <div className={"team-img team10"}>
           {" "}
           <img className={"reveal-media"} src={"/infotive/our-team/G3.png"} alt={"Team Member"} loading="lazy" decoding="async" />
           {" "}
-        </div>
+        </div> */}
         {" "}
         <div className={"team-img team11"}>
           {" "}
-          <img className={"reveal-media"} src={"/infotive/our-team/Hr-team.jpeg"} alt={"Team Member"} loading="lazy" decoding="async" />
+          {/* <img className={"reveal-media"} src={"/infotive/our-team/Hr-team.jpeg"} alt={"Team Member"} loading="lazy" decoding="async" /> */}
+         
           {" "}
         </div>
         {" "}

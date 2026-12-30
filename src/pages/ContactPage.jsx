@@ -2,6 +2,8 @@ import useLegacy from '../useLegacy.js';
 import {Link} from 'react-router-dom';
 import Navbar from '../components/Navbar.jsx';
 import {run} from '../useLegacy.js';
+import {COUNTRIES} from '../data/countries.js';
+const extraCountries = COUNTRIES.filter((c) => !['united-states', 'switzerland', 'estonia', 'ukraine'].includes(c.slug));
 const assets={"title":"Contact Us | Infotive Solutions | Web Development & IT Solutions","css":["/contact-page.css","https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap","/style.css","/responsive.css","/footer-page.css"],"js":[{"src":"https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"},{"src":"https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"},{"src":"/script.js"},{"src":"/navbar.js"}]};
 export default function ContactPage(){
   useLegacy(assets);
@@ -287,16 +289,16 @@ WORLDWIDE, WHERE YOU NEED US
 {" "}
 <div className={"map-frame"}>
 {" "}
-<img src={"/pictures/map-frame.webp"} alt={""} />
+<img src={"/pictures/map1.png"} alt={""} />
 {" "}
 </div>
 {" "}
-<div className={"country"}>
+<Link to="/locations/united-states" className={"country country-link"}>
 {" "}
 <span className={"country-details"}>
 {" "}
 <span className={"country-flag"}>
-<img src={"/pictures/flags-logo/usa-flag.svg"} alt={""} className={"flag-logo"} />
+<img src={"/pictures/flags-logo/usa-flag.svg"} alt={"United States flag"} className={"flag-logo"} />
 </span>
 {" "}
 <span className={"country-name"}>
@@ -307,54 +309,100 @@ UNITED STATES, DOVER
 {" "}
 </span>
 {" "}
+<span className={"country-arrow"}>
+Explore <i className={"bi bi-arrow-right"} />
+</span>
 {" "}
 </span>
 {" "}
-</div>
+</Link>
 {" "}
-<div className={"country"}>
+<Link to="/locations/switzerland" className={"country country-link"}>
 {" "}
 <span className={"country-details"}>
 {" "}
-<img src={"/pictures/flags-logo/switzerland-flag.webp"} alt={""} className={"flag-logo switzerland"} />
+<span className={"country-flag"}>
+<img src={"/pictures/flags-logo/switzerland-flag.webp"} alt={"Switzerland flag"} className={"flag-logo switzerland"} />
+</span>
+{" "}
+<span className={"country-name"}>
 {" "}
 <p className={"country-text"}>
 SWITZERLAND, LUGANO
 </p>
 {" "}
+</span>
+{" "}
+<span className={"country-arrow"}>
+Explore <i className={"bi bi-arrow-right"} />
+</span>
 {" "}
 </span>
 {" "}
-</div>
+</Link>
 {" "}
-<div className={"country"}>
+<Link to="/locations/estonia" className={"country country-link"}>
 {" "}
 <span className={"country-details"}>
 {" "}
-<img src={"/pictures/flags-logo/estonia-flag.webp"} alt={""} className={"flag-logo estonia"} />
+<span className={"country-flag"}>
+<img src={"/pictures/flags-logo/estonia-flag.webp"} alt={"Estonia flag"} className={"flag-logo estonia"} />
+</span>
+{" "}
+<span className={"country-name"}>
 {" "}
 <p className={"country-text"}>
 ESTONIA, TALLINN
 </p>
 {" "}
+</span>
+{" "}
+<span className={"country-arrow"}>
+Explore <i className={"bi bi-arrow-right"} />
+</span>
 {" "}
 </span>
 {" "}
-</div>
+</Link>
 {" "}
-<div className={"country last-country"}>
+<Link to="/locations/ukraine" className={"country country-link"}>
 {" "}
 <span className={"country-details"}>
 {" "}
-<img src={"/pictures/flags-logo/ukraine-flag.svg"} alt={""} className={"flag-logo ukraine"} />
+<span className={"country-flag"}>
+<img src={"/pictures/flags-logo/ukraine-flag.svg"} alt={"Ukraine flag"} className={"flag-logo ukraine"} />
+</span>
+{" "}
+<span className={"country-name"}>
 {" "}
 <p className={"country-text"}>
 UKRAINE, KYIV
 </p>
 {" "}
+</span>
+{" "}
+<span className={"country-arrow"}>
+Explore <i className={"bi bi-arrow-right"} />
+</span>
 {" "}
 </span>
 {" "}
+</Link>
+{" "}
+<div className={"more-markets"}>
+<p className={"ww-text"}>MORE TARGET MARKETS</p>
+<div className={"more-markets-grid"}>
+{extraCountries.map((country) => (
+<Link key={country.slug} to={country.path} className={"market-card"}>
+<img src={country.flag} alt={`${country.name} flag`} className={"market-flag"} />
+<div className={"market-meta"}>
+<strong>{country.name}</strong>
+<span>{country.city}</span>
+</div>
+<i className={"bi bi-arrow-right"} />
+</Link>
+))}
+</div>
 </div>
 {" "}
 <div className={"page6"}>

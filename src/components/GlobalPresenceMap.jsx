@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import worldData from '../data/worldDots.json';
+import { MAP_ID_TO_COUNTRY_PATH } from '../data/countries.js';
 import './GlobalPresenceMap.css';
 
 function buildArcPath(from, to) {
@@ -66,6 +68,11 @@ export default function GlobalPresenceMap({ compact = false, showHeader = true }
             <div className="gpm-tooltip-meta">
               {activeNode.region} • {activeNode.tz}
             </div>
+            {MAP_ID_TO_COUNTRY_PATH[activeNode.id] && (
+              <Link to={MAP_ID_TO_COUNTRY_PATH[activeNode.id]} className="gpm-tooltip-link">
+                Explore {activeNode.name} <i className="bi bi-arrow-right-short" />
+              </Link>
+            )}
           </div>
         )}
 
@@ -221,18 +228,43 @@ export default function GlobalPresenceMap({ compact = false, showHeader = true }
           Based in <strong>India</strong>, working with clients in ten countries.
         </p>
         <div className="gpm-chips">
-          {clients.map((node) => (
-            <button
-              key={node.id}
-              type="button"
-              className={`gpm-chip${activeId === node.id ? ' is-active' : ''}`}
-              onMouseEnter={() => setActiveId(node.id)}
+          {hub && MAP_ID_TO_COUNTRY_PATH[hub.id] && (
+            <Link
+              to={MAP_ID_TO_COUNTRY_PATH[hub.id]}
+              className={`gpm-chip${activeId === hub.id ? ' is-active' : ''}`}
+              style={{ textDecoration: 'none' }}
+              onMouseEnter={() => setActiveId(hub.id)}
               onMouseLeave={() => setActiveId(null)}
-              onClick={() => setActiveId(activeId === node.id ? null : node.id)}
             >
-              {node.name}
-            </button>
-          ))}
+              {hub.name} (HQ)
+            </Link>
+          )}
+          {clients.map((node) => {
+            const path = MAP_ID_TO_COUNTRY_PATH[node.id];
+            return path ? (
+              <Link
+                key={node.id}
+                to={path}
+                className={`gpm-chip${activeId === node.id ? ' is-active' : ''}`}
+                style={{ textDecoration: 'none' }}
+                onMouseEnter={() => setActiveId(node.id)}
+                onMouseLeave={() => setActiveId(null)}
+              >
+                {node.name}
+              </Link>
+            ) : (
+              <button
+                key={node.id}
+                type="button"
+                className={`gpm-chip${activeId === node.id ? ' is-active' : ''}`}
+                onMouseEnter={() => setActiveId(node.id)}
+                onMouseLeave={() => setActiveId(null)}
+                onClick={() => setActiveId(activeId === node.id ? null : node.id)}
+              >
+                {node.name}
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

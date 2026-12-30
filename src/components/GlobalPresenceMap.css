@@ -199,8 +199,23 @@
   border: 1px solid rgba(255, 122, 0, 0.42);
   backdrop-filter: blur(10px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-  pointer-events: none;
+  pointer-events: auto;
   z-index: 4;
+}
+
+.gpm-tooltip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ff9c42;
+  text-decoration: none;
+}
+
+.gpm-tooltip-link:hover {
+  color: #ffb978;
 }
 
 .gpm-tooltip-top {

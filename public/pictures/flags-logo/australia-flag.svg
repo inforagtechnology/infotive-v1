@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#00008B"/>
+  <!-- Union Jack canton -->
+  <g>
+    <clipPath id="canton"><rect width="450" height="300"/></clipPath>
+    <g clip-path="url(#canton)">
+      <path d="M0 0l450 300M450 0L0 300" stroke="#fff" stroke-width="60"/>
+      <path d="M0 0l450 300M450 0L0 300" stroke="#C8102E" stroke-width="36"/>
+      <path d="M225 0v300M0 150h450" stroke="#fff" stroke-width="100"/>
+      <path d="M225 0v300M0 150h450" stroke="#C8102E" stroke-width="60"/>
+    </g>
+  </g>
+  <!-- Commonwealth Star & Southern Cross -->
+  <g fill="#fff">
+    <polygon points="225,385 239,424 279,411 255,445 289,471 247,472 248,514 225,479 202,514 203,472 161,471 195,445 171,411 211,424"/>
+    <circle cx="675" cy="115" r="26"/>
+    <circle cx="790" cy="245" r="24"/>
+    <circle cx="675" cy="495" r="26"/>
+    <circle cx="565" cy="275" r="24"/>
+    <circle cx="725" cy="340" r="14"/>
+  </g>
+</svg>
