@@ -77,7 +77,7 @@ View our cases
 {" "}
 <div className={"hero-video"}>
 {" "}
-<video className={"reveal-media"} src={"/services-repo/design/website-design/branding_hero.mp4"} autoPlay loop muted />
+<video className={"reveal-media"} src={"/media/Website-development.mp4"} autoPlay loop muted />
 {" "}
 </div>
 {" "}

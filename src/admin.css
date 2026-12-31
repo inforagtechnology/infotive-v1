@@ -1030,3 +1030,67 @@
 .adm-root.adm-light .adm-sidebar:not(:hover)::-webkit-scrollbar-thumb {
   background: transparent;
 }
+
+/* Crisp adaptive text & control colors for both Dark & Light Admin modes */
+.adm-top-post-link,
+.adm-row-title {
+  color: #f1f5f9;
+}
+
+.adm-top-post-link:hover {
+  color: #ff9c42;
+}
+
+.adm-row-muted {
+  color: #cbd5e1;
+}
+
+.adm-feature-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #090f14;
+  color: #e2e8f0;
+}
+
+.adm-light .adm-top-post-link,
+.adm-light .adm-row-title {
+  color: #080d10;
+}
+
+.adm-light .adm-top-post-link:hover {
+  color: #c25700;
+}
+
+.adm-light .adm-row-muted {
+  color: #3f4b56;
+}
+
+.adm-light .adm-feature-toggle {
+  border: 1px solid #d5d9dc;
+  background: #f5f6f7;
+  color: #111a21;
+}
+
+.adm-light .adm-stat-row strong,
+.adm-light td a[href^="mailto:"] {
+  color: #c25700 !important;
+}
+
+.adm-light .adm-chart-tip strong {
+  color: #111a21 !important;
+}
+
+.adm-light .adm-chart-tip div {
+  font-weight: 600;
+}
+
+.adm-light svg text {
+  fill: #111a21;
+}
+
+.adm-light .adm-modal strong {
+  color: #111a21 !important;
+}
+
+.adm-light .adm-user-pill div[style*="font-weight: 600"] {
+  color: #111a21 !important;
+}

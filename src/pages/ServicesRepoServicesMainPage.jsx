@@ -79,7 +79,7 @@ View our cases
 {" "}
 <div className={"hero-video"}>
 {" "}
-<video className={"reveal-media"} src={"/services-repo/services-main-delivery-managing-dashboard.mp4"} autoPlay loop muted />
+<video className={"reveal-media"} src={"/media/saas.mp4"} autoPlay loop muted />
 {" "}
 </div>
 {" "}
@@ -330,7 +330,7 @@ Product discovery
 {" "}
 <span className={"box-video"}>
 {" "}
-<video className={"reveal-media"} src={"/services-repo/webiste-development-services.mp4"} autoPlay muted loop />
+<video className={"reveal-media"} src={"/media/Website-development.mp4"} autoPlay muted loop />
 {" "}
 </span>
 {" "}
@@ -367,7 +367,7 @@ Website development
 {" "}
 <span className={"box-video"}>
 {" "}
-<video className={"reveal-media"} src={"/services-repo/custom-mvp.mp4"} autoPlay muted loop />
+<video className={"reveal-media"} src={"/media/Custom-MVP-development.mp4"} autoPlay muted loop />
 {" "}
 </span>
 {" "}

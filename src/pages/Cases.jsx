@@ -1034,7 +1034,7 @@ Taitor
 </span>
 {" "}
 <span>
-<img src={"/images/p2-img/UAE.svg"} alt={""} />
+<img src={"/pictures/flags-logo/uae-flag.svg"} alt={""} />
  UAE
 </span>
 {" "}
@@ -1138,7 +1138,7 @@ Qurtuba
 </span>
 {" "}
 <span>
-<img src={"/images/p2-img/SouthAfrica.svg"} alt={""} />
+<img src={"/images/p2-img/South-Africa.svg"} alt={""} />
  Johannesburg, South Africa
 </span>
 {" "}
@@ -1242,7 +1242,7 @@ Airline Sim
 </span>
 {" "}
 <span>
-<img src={"/images/p2-img/Germany.svg"} alt={""} />
+<img src={"/pictures/flags-logo/germany-flag.svg"} alt={""} />
  Germany
 </span>
 {" "}
@@ -1767,7 +1767,7 @@ Taitor
 </span>
 {" "}
 <span>
-<img src={"/images/p2-img/UAE.svg"} alt={""} />
+<img src={"/pictures/flags-logo/uae-flag.svg"} alt={""} />
  UAE
 </span>
 {" "}
@@ -1871,7 +1871,7 @@ Qurtuba
 </span>
 {" "}
 <span>
-<img src={"/images/p2-img/SouthAfrica.svg"} alt={""} />
+<img src={"/images/p2-img/South-Africa.svg"} alt={""} />
  Johannesburg, South Africa
 </span>
 {" "}
@@ -1975,7 +1975,7 @@ Airline Sim
 </span>
 {" "}
 <span>
-<img src={"/images/p2-img/Germany.svg"} alt={""} />
+<img src={"/pictures/flags-logo/germany-flag.svg"} alt={""} />
  Germany
 </span>
 {" "}

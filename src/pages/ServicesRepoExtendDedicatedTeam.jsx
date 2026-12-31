@@ -76,7 +76,7 @@ View our cases
 {" "}
 <div className={"hero-video"}>
 {" "}
-<video className={"reveal-media"} src={"/services-repo/design/website-design/branding_hero.mp4"} autoPlay loop muted />
+<video className={"reveal-media"} src={"/media/Dedicated-team.mp4"} autoPlay loop muted />
 {" "}
 </div>
 {" "}
@@ -2295,13 +2295,13 @@ Explore All Cases
 {" "}
 <Link to="/services-repo/cases">
 {" "}
-<img src={"/services-repo/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
+<img src={"/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
 {" "}
 <p>
 Explore All Cases
 </p>
 {" "}
-<img src={"/services-repo/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
+<img src={"/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
 {" "}
 </Link>
 {" "}
@@ -2784,13 +2784,13 @@ View on Awwwards
 {" "}
 <Link to="/services-repo/cases">
 {" "}
-<img src={"/services-repo/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
+<img src={"/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
 {" "}
 <p>
 Explore all awards
 </p>
 {" "}
-<img src={"/services-repo/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
+<img src={"/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
 {" "}
 </Link>
 {" "}
@@ -2837,13 +2837,13 @@ UX audit
 {" "}
 <Link to="/services-repo/cases">
 {" "}
-<img src={"/services-repo/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
+<img src={"/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
 {" "}
 <p>
 Explore
 </p>
 {" "}
-<img src={"/services-repo/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
+<img src={"/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
 {" "}
 </Link>
 {" "}
@@ -2869,13 +2869,13 @@ Branding
 {" "}
 <Link to="/services-repo/cases">
 {" "}
-<img src={"/services-repo/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
+<img src={"/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
 {" "}
 <p>
 Explore
 </p>
 {" "}
-<img src={"/services-repo/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
+<img src={"/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
 {" "}
 </Link>
 {" "}
@@ -2901,13 +2901,13 @@ Website development
 {" "}
 <Link to="/services-repo/cases">
 {" "}
-<img src={"/services-repo/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
+<img src={"/images/arrow-right-dark.svg"} alt={""} className={"left-arrow"} />
 {" "}
 <p>
 Explore
 </p>
 {" "}
-<img src={"/services-repo/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
+<img src={"/images/arrow-right-dark.svg"} alt={""} className={"right-arrow"} />
 {" "}
 </Link>
 {" "}

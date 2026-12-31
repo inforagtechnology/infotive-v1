@@ -72,7 +72,7 @@ a {
       calc(50% - 86px) calc(100% - 1.48px),
       calc(50% - 93px) calc(100% - 0.74px),
       0 100%);
-  padding: 20px 35px;
+  padding: 20px 35px 120px;
 }
 
 /* hero section */

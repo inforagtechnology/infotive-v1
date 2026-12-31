@@ -80,7 +80,7 @@ View our cases
 {" "}
 <div className={"hero-video"}>
 {" "}
-<video className={"reveal-media"} src={"/services-repo/design/website-design/web-design.mp4"} autoPlay loop muted />
+<video className={"reveal-media"} src={"/media/Design-prototype.mp4"} autoPlay loop muted />
 {" "}
 </div>
 {" "}

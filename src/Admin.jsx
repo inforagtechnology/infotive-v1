@@ -239,7 +239,7 @@ function DeviceDonut({ devices = [] }) {
           offset += dash;
           return el;
         })}
-        <text x="64" y="61" textAnchor="middle" fill="#fff" fontSize="20" fontWeight="600">{total}</text>
+        <text x="64" y="61" textAnchor="middle" fill="currentColor" fontSize="20" fontWeight="600">{total}</text>
         <text x="64" y="77" textAnchor="middle" fill="#8492a0" fontSize="10.5">VIEWS</text>
       </svg>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 9, minWidth: 120 }}>
@@ -1089,7 +1089,7 @@ export default function Admin() {
                   <div className="adm-stat-rows">
                     {overview.topPosts.map((p) => (
                       <div key={p._id} className="adm-stat-row">
-                        <Link to={getPostUrl(p)} target="_blank" rel="noreferrer" style={{ color: '#e2e8f0', textDecoration: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '68%' }}>
+                        <Link to={getPostUrl(p)} target="_blank" rel="noreferrer" className="adm-top-post-link" style={{ textDecoration: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '68%', fontWeight: 500 }}>
                           {p.title}
                         </Link>
                         <strong style={{ color: '#ff9c42' }}>{p.views || 0} views</strong>
@@ -1200,7 +1200,7 @@ export default function Admin() {
                               <div className="adm-thumb" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ff7a00', fontSize: 11, fontWeight: 700 }}>IV</div>
                             )}
                             <div style={{ minWidth: 0 }}>
-                              <div style={{ fontWeight: 500, color: '#fff' }}>
+                              <div className="adm-row-title" style={{ fontWeight: 500 }}>
                                 {p.title}{' '}
                                 {p.featured && <span style={{ color: '#ff9c42', fontSize: 11, marginLeft: 4 }}>★ Featured</span>}
                               </div>
@@ -1208,7 +1208,7 @@ export default function Admin() {
                             </div>
                           </div>
                         </td>
-                        <td style={{ color: '#cbd5e1' }}>{p.category || 'Development'}</td>
+                        <td className="adm-row-muted">{p.category || 'Development'}</td>
                         <td>
                           <button
                             type="button"
@@ -1512,14 +1512,14 @@ export default function Admin() {
                   </select>
                 </div>
                 <div className="adm-field" style={{ justifyContent: 'flex-end' }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 9, cursor: 'pointer', padding: '11px 12px', borderRadius: 11, border: '1px solid rgba(255,255,255,0.1)', background: '#090f14' }}>
+                  <label className="adm-feature-toggle" style={{ display: 'flex', alignItems: 'center', gap: 9, cursor: 'pointer', padding: '11px 12px', borderRadius: 11 }}>
                     <input
                       type="checkbox"
                       checked={form.featured}
                       onChange={(e) => setForm((f) => ({ ...f, featured: e.target.checked }))}
                       style={{ accentColor: '#ff7a00', width: 16, height: 16 }}
                     />
-                    <span style={{ color: '#e2e8f0', fontSize: 13.5 }}>Pin as Featured Blog</span>
+                    <span style={{ fontSize: 13.5, fontWeight: 500 }}>Pin as Featured Blog</span>
                   </label>
                 </div>
               </div>
@@ -1674,11 +1674,11 @@ export default function Admin() {
                     {leads.map((inq) => (
                       <tr key={inq._id}>
                         <td>
-                          <div style={{ fontWeight: 600, color: '#fff' }}>{inq.name}</div>
+                          <div className="adm-row-title" style={{ fontWeight: 600 }}>{inq.name}</div>
                           <a href={`mailto:${inq.email}`} style={{ fontSize: 12.5, color: '#ff9c42', textDecoration: 'none' }}>{inq.email}</a>
                         </td>
-                        <td style={{ whiteSpace: 'nowrap', color: '#cbd5e1' }}>{inq.budget || '—'}</td>
-                        <td style={{ maxWidth: 320, color: '#cbd5e1', fontSize: 13 }}>{inq.message || '—'}</td>
+                        <td className="adm-row-muted" style={{ whiteSpace: 'nowrap' }}>{inq.budget || '—'}</td>
+                        <td className="adm-row-muted" style={{ maxWidth: 320, fontSize: 13 }}>{inq.message || '—'}</td>
                         <td>
                           <select
                             className="adm-select"

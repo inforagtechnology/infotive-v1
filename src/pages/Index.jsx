@@ -578,7 +578,7 @@ export default function Index() {
               {" Your product needs to scale, but your user experience is holding you back? "}
             </p>
             {" "}
-            <video className={"mob-video reveal-media"} src={"/images/Adam_2sub.mp4"} muted loop controls playsInline preload="none" data-autoplay="true" />
+            <video className={"mob-video reveal-media"} src={"/hero-video.mp4"} muted loop controls playsInline preload="none" data-autoplay="true" />
             {" "}
           </div>
           {" "}
