@@ -206,6 +206,17 @@
   background-size: var(--ps-card-w) var(--ps-card-h);
   backface-visibility: visible;
   pointer-events: auto;
+  overflow: hidden;
+  opacity: 1;
+}
+
+.ps-slice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #080d10;
+  opacity: 0;
+  pointer-events: none;
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -219,20 +230,17 @@
   border-bottom-right-radius: 22px;
 }
 
-.ps-card-group.is-front .ps-slice {
-  opacity: 1;
+.ps-card-group.is-front .ps-slice::after,
+.ps-card-group.is-front:hover .ps-slice::after {
+  opacity: 0;
 }
 
-.ps-card-group.is-front:hover .ps-slice {
-  opacity: 1;
+.ps-card-group.is-side .ps-slice::after {
+  opacity: 0.2;
 }
 
-.ps-card-group.is-side .ps-slice {
-  opacity: 0.94;
-}
-
-.ps-card-group.is-back .ps-slice {
-  opacity: 0.86;
+.ps-card-group.is-back .ps-slice::after {
+  opacity: 0.78;
 }
 
 /* Clean Bottom Caption Strip for Active Service */
