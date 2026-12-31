@@ -865,14 +865,15 @@ footer {
 .solution ul li::before {
   content: "";
   display: inline-block;
-  width: 16px;
-  height: 16px;
-  background-image: url("../images/star_icon.svg");
+  width: clamp(16px, 1.3vw, 19px);
+  height: clamp(16px, 1.3vw, 19px);
+  background-image: url("/images/infotive-icon.png");
   background-position: center;
   background-size: contain;
   background-repeat: no-repeat;
-  margin-right: 8px;
-  vertical-align: middle;
+  margin-right: 9px;
+  vertical-align: -3px;
+  flex-shrink: 0;
 }
 
 /* 
