@@ -9,7 +9,7 @@ const loadExternalScript = (src) =>
   (loadedScripts[src] ??= new Promise((done) => {
     const s = document.createElement('script');
     s.src = src;
-    s.async = true;
+    s.async = false;
     s.onload = s.onerror = done;
     document.body.appendChild(s);
   }));
@@ -97,6 +97,12 @@ export default function useLegacy({ title, css = [], js = [] }) {
         } catch (e) {
           console.warn(e);
         }
+      });
+
+      // Ensure Lenis & GSAP ScrollTrigger measure fresh layout after legacy scripts run
+      requestAnimationFrame(() => {
+        window.__lenis?.resize?.();
+        window.ScrollTrigger?.refresh?.();
       });
     })();
 

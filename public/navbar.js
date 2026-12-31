@@ -182,14 +182,13 @@ function initDynamicButtonTheme() {
     }
   }
 
-  let ticking = false;
+  let timer = null;
   const scheduleCheck = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      checkBackgroundUnderButton();
-    });
+    if (timer) return;
+    timer = setTimeout(() => {
+      timer = null;
+      requestAnimationFrame(checkBackgroundUnderButton);
+    }, 120);
   };
 
   window.forceCheckButtonTheme = checkBackgroundUnderButton;

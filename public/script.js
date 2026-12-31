@@ -1,35 +1,29 @@
 
-// Global Function - Direct Onclick Trigger
+// Global Function - Direct Onclick Trigger (Lenis-aware)
 function scrollToTop() {
-  // 1. Direct Body & HTML Scroll (Jo aapki site pe scroll ho raha hai)
-  document.body.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
-
-  document.documentElement.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
-
-  // 2. Standard Window Scroll (Backup)
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
+  if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
+    window.__lenis.scrollTo(0, { duration: 1.0 });
+    return;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
+  document.body.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Scroll detection logic (Body scrolling ke liye)
-document.body.addEventListener('scroll', () => {
+// Scroll detection logic (works with both Lenis window scroll & native scroll)
+function updateScrollToTopBtn() {
   const btn = document.getElementById('scrollToTopBtn');
   if (!btn) return;
-
-  if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+  const y = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  if (y > 300) {
     btn.classList.add('show');
   } else {
     btn.classList.remove('show');
   }
-});
+}
+window.addEventListener('scroll', updateScrollToTopBtn, { passive: true });
+document.body.addEventListener('scroll', updateScrollToTopBtn, { passive: true });
+updateScrollToTopBtn();
 
 // attach file function to display name
 document.addEventListener('DOMContentLoaded', () => {
@@ -161,6 +155,8 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
 =========================================
  */
 document.querySelectorAll(".fade-text").forEach((heading) => {
+  if (heading.dataset.fadeInit) return;
+  heading.dataset.fadeInit = "1";
   const words = heading.innerHTML
     .replace(/<br\s*\/?>/gi, "<br>")
     .split(/(\<br\>|\s+)/)
@@ -221,6 +217,7 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
         start: () => `top -${window.innerHeight * index}`,
         end: () => `+=${window.innerHeight}`,
         scrub: true,
+        invalidateOnRefresh: true,
       },
     });
 
@@ -235,9 +232,11 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
         start: () => `top -${window.innerHeight * index}`,
         end: () => `+=${window.innerHeight / 2}`,
         scrub: true,
+        invalidateOnRefresh: true,
       },
     });
   });
+  ScrollTrigger.refresh();
 }
 
 /*
@@ -292,6 +291,7 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
         start: () => `top -${window.innerHeight * index}`,
         end: () => `+=${window.innerHeight}`,
         scrub: true,
+        invalidateOnRefresh: true,
       },
     });
 
@@ -304,9 +304,11 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
         start: () => `top -${window.innerHeight * index}`,
         end: () => `+=${window.innerHeight / 2}`,
         scrub: true,
+        invalidateOnRefresh: true,
       },
     });
   });
+  ScrollTrigger.refresh();
 }
 
 /*

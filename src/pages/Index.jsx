@@ -167,9 +167,8 @@ export default function Index() {
       {" "}
       {/* <GlobalPresenceMap /> */}
       {" "}
+      <PortfolioShowcase />
     </div>
-    {" "}
-    <PortfolioShowcase />
     {" "}
     <div className={"space-page"}>
       {" "}

@@ -61,19 +61,26 @@ function App() {
     if (prefersReduced) return undefined;
 
     const lenis = new Lenis({
-      lerp: 0.08,
+      lerp: 0.085,
       smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
+      syncTouch: false,
     });
     lenisRef.current = lenis;
+    window.__lenis = lenis;
 
-    // Keep GSAP ScrollTrigger (if loaded on legacy pages) in sync with Lenis
-    lenis.on('scroll', () => {
-      if (window.ScrollTrigger && typeof window.ScrollTrigger.update === 'function') {
-        window.ScrollTrigger.update();
-      }
-    });
+    // Coalesce GSAP ScrollTrigger updates to once per animation frame (zero layout thrash)
+    let stTicking = false;
+    const onLenisScroll = () => {
+      if (stTicking) return;
+      stTicking = true;
+      requestAnimationFrame(() => {
+        stTicking = false;
+        window.ScrollTrigger?.update?.();
+      });
+    };
+    lenis.on('scroll', onLenisScroll);
 
     let rafId;
     const raf = (time) => {
@@ -82,22 +89,43 @@ function App() {
     };
     rafId = requestAnimationFrame(raf);
 
+    // Refresh ScrollTrigger & Lenis after initial images/fonts settle
+    const refreshTimer = setTimeout(() => {
+      lenis.resize();
+      window.ScrollTrigger?.refresh?.();
+    }, 600);
+
+    const onWindowLoad = () => {
+      lenis.resize();
+      window.ScrollTrigger?.refresh?.();
+    };
+    window.addEventListener('load', onWindowLoad);
+
     return () => {
+      clearTimeout(refreshTimer);
+      window.removeEventListener('load', onWindowLoad);
       cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
+      if (window.__lenis === lenis) delete window.__lenis;
     };
   }, [isAdmin]);
 
-  // Reset scroll cleanly to top on every route change
+  // Reset scroll cleanly to top on every route change & refresh ScrollTrigger/Lenis
   useEffect(() => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
+      lenisRef.current.resize();
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
+    const refresh = setTimeout(() => {
+      lenisRef.current?.resize();
+      window.ScrollTrigger?.refresh?.();
+    }, 350);
     trackPageView(pathname);
+    return () => clearTimeout(refresh);
   }, [pathname]);
 
   useEffect(() => {

@@ -51,7 +51,7 @@ const SERVICES = [
 const COUNT = SERVICES.length;
 const STEP_ANGLE = 360 / COUNT;
 const ARC_DEG = 51;
-const SLICES = 18;
+const SLICES = 12;
 const SLICE_ANGLE = ARC_DEG / SLICES;
 const AUTO_DELAY = 4000;
 const BASE_TILT_X = -4;
@@ -93,6 +93,8 @@ export default function PortfolioShowcase() {
   const targetRotRef = useRef(0);
   const currentTiltXRef = useRef(BASE_TILT_X);
   const targetTiltXRef = useRef(BASE_TILT_X);
+  const isVisibleRef = useRef(true);
+  const lastTransformRef = useRef('');
   const dragStateRef = useRef({
     active: false,
     moved: false,
@@ -115,33 +117,54 @@ export default function PortfolioShowcase() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  // Continuous butter-smooth rAF spring loop
+  // Pause physics loop when showcase is offscreen to keep page scrolling silky smooth
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisibleRef.current = entries[0]?.isIntersecting ?? true;
+      },
+      { rootMargin: '120px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Continuous butter-smooth rAF spring loop (only paints when visible & changing)
   useEffect(() => {
     let rafId;
     const animate = () => {
-      const stiffness = dragStateRef.current.active ? 0.32 : 0.085;
-      currentRotRef.current += (targetRotRef.current - currentRotRef.current) * stiffness;
-      currentTiltXRef.current += (targetTiltXRef.current - currentTiltXRef.current) * 0.09;
+      if (isVisibleRef.current) {
+        const stiffness = dragStateRef.current.active ? 0.32 : 0.085;
+        currentRotRef.current += (targetRotRef.current - currentRotRef.current) * stiffness;
+        currentTiltXRef.current += (targetTiltXRef.current - currentTiltXRef.current) * 0.09;
 
-      if (cylinderRef.current) {
-        cylinderRef.current.style.transform =
-          `translateZ(-${radiusRef.current}px) rotateX(${currentTiltXRef.current.toFixed(3)}deg) rotateY(${currentRotRef.current.toFixed(3)}deg)`;
-      }
+        const nextTransform =
+          `translateZ(-${radiusRef.current}px) rotateX(${currentTiltXRef.current.toFixed(2)}deg) rotateY(${currentRotRef.current.toFixed(2)}deg)`;
+        if (cylinderRef.current && nextTransform !== lastTransformRef.current) {
+          lastTransformRef.current = nextTransform;
+          cylinderRef.current.style.transform = nextTransform;
+        }
 
-      const nextActive = normIndex(currentRotRef.current);
-      if (nextActive !== activeRef.current) {
-        activeRef.current = nextActive;
-        setActive(nextActive);
-      }
+        const nextActive = normIndex(currentRotRef.current);
+        if (nextActive !== activeRef.current) {
+          activeRef.current = nextActive;
+          setActive(nextActive);
+        }
 
-      // Reliable 4s auto-advance — never gets stuck on idle hover
-      if (dragStateRef.current.active) {
+        // Reliable 4s auto-advance — never gets stuck on idle hover
+        if (dragStateRef.current.active) {
+          nextAutoAtRef.current = Date.now() + AUTO_DELAY;
+        } else if (Date.now() >= nextAutoAtRef.current) {
+          const currentSlot = Math.round(-targetRotRef.current / STEP_ANGLE);
+          targetRotRef.current = -(currentSlot + 1) * STEP_ANGLE;
+          nextAutoAtRef.current = Date.now() + AUTO_DELAY;
+          setCycleKey((k) => k + 1);
+        }
+      } else {
+        // Keep auto timer fresh while offscreen so it resumes gracefully
         nextAutoAtRef.current = Date.now() + AUTO_DELAY;
-      } else if (Date.now() >= nextAutoAtRef.current) {
-        const currentSlot = Math.round(-targetRotRef.current / STEP_ANGLE);
-        targetRotRef.current = -(currentSlot + 1) * STEP_ANGLE;
-        nextAutoAtRef.current = Date.now() + AUTO_DELAY;
-        setCycleKey((k) => k + 1);
       }
 
       rafId = requestAnimationFrame(animate);
@@ -225,30 +248,39 @@ export default function PortfolioShowcase() {
     targetTiltXRef.current = BASE_TILT_X;
   };
 
-  // Smooth horizontal trackpad swipe / Shift+wheel support
-  const onWheel = (e) => {
-    const absX = Math.abs(e.deltaX);
-    const absY = Math.abs(e.deltaY);
-    if (absX > absY && absX > 2) {
-      e.preventDefault();
-      targetRotRef.current -= e.deltaX * 0.16;
+  // Non-passive horizontal trackpad swipe / Shift+wheel support (avoids passive preventDefault error)
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const handleWheel = (e) => {
+      const absX = Math.abs(e.deltaX);
+      const absY = Math.abs(e.deltaY);
+      if (absX > absY && absX > 2) {
+        e.preventDefault();
+        targetRotRef.current -= e.deltaX * 0.16;
+        clearTimeout(wheelSnapTimerRef.current);
+        wheelSnapTimerRef.current = setTimeout(() => {
+          targetRotRef.current = Math.round(targetRotRef.current / STEP_ANGLE) * STEP_ANGLE;
+          nextAutoAtRef.current = Date.now() + AUTO_DELAY;
+          setCycleKey((k) => k + 1);
+        }, 160);
+      } else if (e.shiftKey && absY > 2) {
+        e.preventDefault();
+        targetRotRef.current -= e.deltaY * 0.16;
+        clearTimeout(wheelSnapTimerRef.current);
+        wheelSnapTimerRef.current = setTimeout(() => {
+          targetRotRef.current = Math.round(targetRotRef.current / STEP_ANGLE) * STEP_ANGLE;
+          nextAutoAtRef.current = Date.now() + AUTO_DELAY;
+          setCycleKey((k) => k + 1);
+        }, 160);
+      }
+    };
+    el.addEventListener('wheel', handleWheel, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', handleWheel);
       clearTimeout(wheelSnapTimerRef.current);
-      wheelSnapTimerRef.current = setTimeout(() => {
-        targetRotRef.current = Math.round(targetRotRef.current / STEP_ANGLE) * STEP_ANGLE;
-        nextAutoAtRef.current = Date.now() + AUTO_DELAY;
-        setCycleKey((k) => k + 1);
-      }, 160);
-    } else if (e.shiftKey && absY > 2) {
-      e.preventDefault();
-      targetRotRef.current -= e.deltaY * 0.16;
-      clearTimeout(wheelSnapTimerRef.current);
-      wheelSnapTimerRef.current = setTimeout(() => {
-        targetRotRef.current = Math.round(targetRotRef.current / STEP_ANGLE) * STEP_ANGLE;
-        nextAutoAtRef.current = Date.now() + AUTO_DELAY;
-        setCycleKey((k) => k + 1);
-      }, 160);
-    }
-  };
+    };
+  }, []);
 
   const activeService = SERVICES[active];
 
@@ -302,7 +334,6 @@ export default function PortfolioShowcase() {
           onPointerMove={onPointerMove}
           onPointerUp={finishDrag}
           onPointerCancel={finishDrag}
-          onWheel={onWheel}
         >
           <div className="ps-stage-glow" aria-hidden="true" />
 
